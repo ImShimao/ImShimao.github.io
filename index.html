@@ -145,9 +145,10 @@
     .field:focus { outline: none; border-color: var(--accent); }
     textarea.field { min-height: 120px; resize: vertical; }
     .form label small { color: var(--faint); font-size: 0.8rem; }
-    .count { display: none; justify-self: end; font: 600 0.75rem var(--sans); color: var(--faint); }
-    /* Le compteur n'apparaît qu'à l'approche de la limite : avant, il prenait une ligne pour rien. */
-    .count.near { display: block; color: #ffc44d; }
+    /* Le compteur sur la ligne du titre : la limite se voit sans prendre une ligne de plus. */
+    .lab { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .form .count { font: 600 0.75rem var(--sans); color: var(--faint); font-variant-numeric: tabular-nums; }
+    .form .count.near { color: #ffc44d; }
     #device-field[hidden] { display: none; }
     /* Le type d'avis en quatre gros boutons : un toucher, au lieu d'une liste à dérouler. */
     .kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
@@ -387,9 +388,8 @@
         <input class="field" name="appareil" type="text" maxlength="80" placeholder="iPhone 15, iOS 18…" />
       </label>
 
-      <label>Ton message
+      <label><span class="lab">Ton message <small class="count" aria-live="off">0 / 2000</small></span>
         <textarea class="field" name="message" required maxlength="2000" placeholder="Raconte-moi ton idée…"></textarea>
-        <small class="count" aria-live="off">0 / 2000</small>
       </label>
 
       <label><span>Ton contact <small>(facultatif, seulement pour te répondre)</small></span>
@@ -464,7 +464,7 @@
   sync()
   message.addEventListener('input', () => {
     count.textContent = `${message.value.length} / 2000`
-    count.classList.toggle('near', message.value.length > 1500)
+    count.classList.toggle('near', message.value.length > 1800)
   })
   // La fenêtre de l'avis : bouton, lien du menu, ou adresse #avis.
   const dialog = document.getElementById('feedback-dialog')
