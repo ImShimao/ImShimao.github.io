@@ -2,256 +2,382 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0a0a0f" />
-  <title>Shimao · mes apps</title>
-  <meta name="description" content="Des apps libres, sans compte ni publicité : Lacet sur iPhone et sur le web, et des outils pour Windows." />
+  <meta name="theme-color" content="#0c0d0c" />
+  <title>Vins · mes apps</title>
+  <meta name="description" content="Mes apps : Lacet pour courir et pédaler, sur iPhone et sur le web, et des outils pour Windows. Gratuites, sans compte ni publicité." />
   <link rel="icon" href="img/lacet.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0a0a0f; --surface: #121219; --surface-2: #181822; --line: #23232e; --line-2: #33333f;
-      --text: #f1f1f5; --muted: #a0a0ae; --faint: #6c6c7a;
-      --accent: #3ddc97; --accent-ink: #062014; --blue: #4f8cff;
-      --radius: 22px;
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
+      --bg: #0c0d0c; --card: #151716; --card-2: #1d201e; --line: #262a27; --line-2: #343935;
+      --text: #f0f2ee; --muted: #a1a8a2; --faint: #6b726c;
+      --accent: #3ddc97; --accent-soft: rgba(61, 220, 151, 0.12); --accent-ink: #04170e;
+      --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+      --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
-    /* Une lueur douce derrière l'en-tête, aux couleurs de Lacet. */
-    body::before {
-      content: ""; position: absolute; inset: -200px 0 auto; height: 760px; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(600px 340px at 78% 38%, rgba(61, 220, 151, 0.16), transparent 70%),
-        radial-gradient(520px 300px at 18% 18%, rgba(79, 140, 255, 0.12), transparent 70%);
-    }
-    a { color: inherit; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 10px; }
+    img { display: block; max-width: 100%; }
+    button, input, textarea, select { font: inherit; color: inherit; }
 
-    /* Barre du haut */
-    nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
-    .brand span { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--accent), var(--blue)); color: var(--accent-ink); font-size: 0.95rem; }
-    .navlinks { display: flex; gap: 22px; font-size: 0.93rem; color: var(--muted); }
-    .navlinks a { text-decoration: none; }
-    .navlinks a:hover { color: var(--text); }
+    /* Les courbes de niveau, comme sur une carte : le fond de Lacet. */
+    .topo { position: absolute; inset: 0 0 auto 0; width: 100%; height: 760px; z-index: -1; pointer-events: none;
+      fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0.09;
+      mask-image: linear-gradient(#000 40%, transparent); -webkit-mask-image: linear-gradient(#000 40%, transparent); }
 
-    /* Boutons */
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px;
-      border: 1px solid var(--line-2); background: var(--surface); text-decoration: none; font-weight: 600;
-      font-size: 0.95rem; transition: border-color .15s, transform .15s, background .15s; white-space: nowrap; }
-    .btn:hover { border-color: var(--muted); transform: translateY(-1px); }
-    .btn svg { width: 17px; height: 17px; flex: none; }
-    .btn--main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-    .btn--main:hover { background: #5ae6a8; border-color: #5ae6a8; }
-    .btn--small { padding: 9px 14px; font-size: 0.88rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .page { width: 100%; max-width: 760px; margin: 0 auto;
+      padding: max(28px, env(safe-area-inset-top)) 20px max(40px, env(safe-area-inset-bottom)); }
 
-    /* En-tête */
-    .intro { padding: 64px 0 40px; max-width: 640px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted);
-      border: 1px solid var(--line); background: rgba(255,255,255,0.02); padding: 6px 12px; border-radius: 999px; }
-    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-    h1 { font-size: clamp(2.6rem, 7vw, 4.2rem); line-height: 1.02; letter-spacing: -0.045em; margin: 20px 0 18px; }
-    h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--blue));
-      -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { color: var(--muted); font-size: 1.15rem; margin: 0 0 28px; }
-    .values { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 26px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.92rem; }
-    .values li { display: flex; align-items: center; gap: 7px; }
-    .values svg { width: 16px; height: 16px; color: var(--accent); }
+    /* Haut de page */
+    .bar { display: flex; justify-content: space-between; align-items: center; }
+    .tag { font: 500 0.78rem var(--mono); color: var(--accent); background: var(--accent-soft);
+      padding: 5px 10px; border-radius: 8px; }
+    .bar nav { display: flex; gap: 18px; font-size: 0.9rem; color: var(--muted); }
+    .bar nav a:hover { color: var(--text); }
 
-    /* Sections */
-    section { padding: 56px 0; }
-    .kicker { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--faint); font-weight: 600; margin: 0 0 10px; }
-    h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 28px; }
+    .hero { position: relative; padding: 72px 0 8px; }
+    h1 { font: 800 clamp(84px, 24vw, 168px)/0.82 var(--display); letter-spacing: -0.055em; margin: 0; }
+    h1 span { color: var(--accent); }
+    /* La boucle qui se dessine, puis son point de départ : la signature de Lacet. */
+    .loop { position: absolute; right: 0; top: 34px; width: clamp(120px, 32vw, 230px); overflow: visible; }
+    .loop path { fill: none; stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s 0.3s cubic-bezier(.6,.1,.2,1) forwards; }
+    .loop circle { fill: var(--bg); stroke: var(--accent); stroke-width: 3; }
+    .loop .dot { fill: var(--accent); stroke: none; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .lede { font: 600 clamp(24px, 5.6vw, 34px)/1.15 var(--display); letter-spacing: -0.02em; margin: 30px 0 0; max-width: 560px; }
+    .lede em { font-style: normal; color: var(--muted); }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .facts li { font: 500 0.78rem var(--mono); color: var(--muted); border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 10px; }
 
-    /* Lacet */
-    .feature { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
-      background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--line);
-      border-radius: 28px; padding: 44px; position: relative; overflow: hidden; }
-    .feature::after { content: ""; position: absolute; width: 420px; height: 420px; right: -80px; top: -60px;
-      background: radial-gradient(circle, rgba(61,220,151,0.18), transparent 65%); pointer-events: none; }
-    .apphead { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-    .apphead img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.4); }
-    .apphead h3 { font-size: 1.6rem; letter-spacing: -0.02em; margin: 0; line-height: 1.1; }
-    .apphead p { margin: 2px 0 0; color: var(--muted); font-size: 0.92rem; }
-    .feature > div > p.desc { color: var(--muted); font-size: 1.04rem; margin: 0 0 22px; }
-    .grades { display: flex; gap: 8px; margin: 0 0 24px; }
-    .grade { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted);
-      background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px 6px 6px; }
-    .grade b { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; font-size: 0.85rem; }
-    .g-a b { background: rgba(61,220,151,.16); color: var(--accent); }
-    .g-b b { background: rgba(255,196,77,.16); color: #ffc44d; }
-    .g-c b { background: rgba(255,110,110,.16); color: #ff6e6e; }
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 26px; }
-    .where { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: rgba(0,0,0,0.18); }
-    .where h4 { margin: 0 0 6px; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
-    .where h4 svg { width: 16px; height: 16px; color: var(--accent); }
-    .where ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
-    .phone { position: relative; z-index: 1; justify-self: center; width: min(100%, 290px);
-      padding: 10px; border-radius: 44px; background: #050507; border: 1px solid var(--line-2);
-      box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03) inset; transform: rotate(2deg); }
-    .phone img { display: block; width: 100%; height: auto; border-radius: 34px; }
+    /* Titres de section numérotés */
+    section { margin-top: 64px; scroll-margin-top: 20px; }
+    .sec { display: flex; align-items: baseline; gap: 12px; margin: 0 0 18px; }
+    .sec b { font: 500 0.8rem var(--mono); color: var(--accent); }
+    .sec h2 { font: 800 clamp(26px, 6vw, 34px)/1.1 var(--display); letter-spacing: -0.03em; margin: 0; }
+    .sec::after { content: ""; flex: 1; height: 1px; background: var(--line); transform: translateY(-6px); }
 
-    /* Installer */
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; margin: 0; padding: 0; list-style: none; }
-    .steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-    .steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-      background: var(--surface-2); border: 1px solid var(--line-2); font-weight: 700; font-size: 0.9rem; margin-bottom: 14px; }
-    .steps h4 { margin: 0 0 6px; font-size: 1rem; }
-    .steps p { margin: 0; color: var(--muted); font-size: 0.92rem; }
-    .steps-foot { margin-top: 18px; color: var(--faint); font-size: 0.88rem; }
+    /* Cartes */
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+    .head { display: flex; align-items: center; gap: 14px; }
+    .head img { width: 52px; height: 52px; border-radius: 13px; flex: none; }
+    .head h3 { margin: 0; font: 800 1.35rem/1.15 var(--display); letter-spacing: -0.02em; }
+    .head small { font: 500 0.74rem var(--mono); color: var(--faint); }
+    .card > p { margin: 14px 0 0; color: #d2d7d2; }
+
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 14px;
+      border-radius: 13px; background: var(--card-2); border: 1px solid var(--line); font-weight: 600; font-size: 0.93rem;
+      text-align: center; cursor: pointer; transition: background .15s, border-color .15s; }
+    .btn:hover { border-color: var(--line-2); background: #232724; }
+    .btn--main { grid-column: 1 / -1; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn--main:hover { background: #58e6a8; border-color: #58e6a8; }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+
+    /* Lacet : web ou iPhone */
+    .switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-top: 18px;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
+    .switch button { border: 0; background: none; border-radius: 10px; padding: 9px 6px; cursor: pointer;
+      font-weight: 600; font-size: 0.9rem; color: var(--muted); line-height: 1.25; }
+    .switch button small { display: block; font: 500 0.7rem var(--mono); color: var(--faint); }
+    .switch button[aria-selected="true"] { background: var(--card-2); color: var(--text); box-shadow: 0 0 0 1px var(--line-2) inset; }
+    .switch button[aria-selected="true"] small { color: var(--accent); }
+    .panel { margin-top: 14px; }
+    .panel[hidden] { display: none; }
+    .can { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 0.93rem; color: #d2d7d2; }
+    .can li { display: flex; gap: 9px; align-items: flex-start; }
+    .can svg { width: 17px; height: 17px; flex: none; margin-top: 3px; color: var(--accent); }
+    .can .no { color: var(--faint); }
+    .can .no svg { color: var(--faint); }
+    .how { margin: 16px 0 0; font: 500 0.74rem var(--mono); color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; }
+    .steps { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: s; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .steps li { counter-increment: s; display: flex; gap: 12px; padding: 12px 14px; font-size: 0.92rem; color: #d2d7d2; }
+    .steps li + li { border-top: 1px solid var(--line); }
+    .steps li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent); font: 500 0.75rem var(--mono); margin-top: 1px; }
+    .steps b { color: var(--text); font-weight: 600; }
+    .steps code { font: 500 0.74rem var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+      padding: 2px 6px; word-break: break-all; }
+    .tip { margin: 10px 0 0; font-size: 0.84rem; color: var(--faint); }
+    .tip a { color: var(--accent); }
 
     /* Windows */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
-      display: flex; flex-direction: column; gap: 12px; transition: border-color .15s, transform .15s; }
-    .card:hover { border-color: var(--line-2); transform: translateY(-2px); }
-    .card-top { display: flex; align-items: center; gap: 12px; }
-    .ico { width: 44px; height: 44px; border-radius: 11px; flex: none; }
-    .card h3 { margin: 0; font-size: 1.1rem; letter-spacing: -0.01em; }
-    .card small { color: var(--faint); font-size: 0.8rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid .card { display: flex; flex-direction: column; }
+    .grid .card > p { flex: 1; }
 
-    footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0 40px; color: var(--faint); font-size: 0.9rem;
-      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    /* Avis */
+    .form { display: grid; gap: 14px; }
+    .form label { display: grid; gap: 6px; font-size: 0.86rem; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0; }
+    .chips legend { font-size: 0.86rem; color: var(--muted); margin-bottom: 6px; padding: 0; }
+    .chips input { position: absolute; opacity: 0; pointer-events: none; }
+    .chips span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2);
+      font-size: 0.9rem; font-weight: 500; cursor: pointer; color: var(--text); }
+    .chips input:checked + span { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .field { width: 100%; background: var(--bg); border: 1px solid var(--line-2); border-radius: 12px;
+      padding: 12px 14px; font-size: 16px; color: var(--text); }
+    .field:focus { outline: none; border-color: var(--accent); }
+    textarea.field { min-height: 120px; resize: vertical; }
+    .form label small, .chips legend small { color: var(--faint); font-size: 0.8rem; }
+    .apps span { display: inline-flex; align-items: center; gap: 7px; padding-left: 8px; }
+    .apps img { width: 20px; height: 20px; border-radius: 5px; }
+    .count { justify-self: end; font: 500 0.72rem var(--mono); }
+    .count.near { color: #ffc44d; }
+    .fine { margin: 0; font-size: 0.8rem; color: var(--faint); }
+    #device-field[hidden] { display: none; }
+    .status { font-size: 0.9rem; margin: 0; min-height: 1.4em; }
+    .status.ok { color: var(--accent); }
+    .status.err { color: #ff8a8a; }
+    .hp { position: absolute; left: -9999px; }
+
+    footer { margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 10px 20px; color: var(--faint); font-size: 0.84rem; }
     footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); }
 
-    @media (max-width: 860px) {
-      .feature { grid-template-columns: 1fr; padding: 28px; gap: 36px; }
-      .phone { transform: none; width: min(100%, 260px); }
+    @media (max-width: 640px) {
+      .bar nav { display: none; }
+      .hero { padding-top: 56px; }
+      .grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 520px) {
-      .navlinks { display: none; }
-      .intro { padding-top: 36px; }
-      .split, .steps { grid-template-columns: 1fr; }
-      .grades { flex-wrap: wrap; }
-      .btn { flex: 1 1 auto; justify-content: center; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+      .loop path { animation: none; stroke-dashoffset: 0; }
     }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
+<svg class="topo" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M1026 120 L1028 125 L1026 129 L1021 132 L1015 135 L1010 137 L1006 139 L1002 141 L998 143 L993 143 L989 143 L984 143 L980 143 L976 144 L971 145 L966 145 L961 144 L955 143 L949 142 L943 140 L938 137 L937 133 L939 128 L944 123 L950 120 L953 117 L953 115 L951 111 L949 107 L950 103 L952 100 L956 98 L960 95 L964 93 L969 91 L974 89 L980 89 L986 90 L990 92 L995 94 L999 97 L1001 100 L1003 103 L1003 107 L1004 110 L1007 112 L1013 114 L1020 116Z"/><path d="M1074 120 L1077 129 L1071 138 L1060 144 L1048 148 L1039 152 L1032 157 L1025 162 L1016 165 L1007 166 L997 166 L988 166 L980 167 L971 169 L961 170 L951 170 L940 169 L929 168 L917 165 L905 161 L897 154 L896 145 L902 135 L913 126 L922 120 L926 115 L924 109 L919 102 L916 94 L918 86 L924 80 L932 75 L940 71 L949 65 L958 61 L969 58 L980 58 L991 60 L1001 64 L1009 69 L1016 75 L1022 81 L1024 88 L1026 95 L1029 100 L1036 103 L1049 107 L1063 112Z"/><path d="M1124 120 L1125 134 L1113 146 L1096 155 L1079 161 L1067 168 L1058 176 L1047 183 L1034 188 L1020 189 L1006 189 L993 189 L980 191 L967 194 L952 196 L936 197 L919 196 L902 193 L884 189 L867 182 L857 171 L858 156 L869 141 L884 129 L896 120 L898 112 L893 103 L885 92 L882 79 L886 68 L896 60 L908 53 L920 46 L932 37 L947 30 L963 26 L980 26 L996 31 L1011 38 L1023 45 L1033 53 L1041 63 L1045 73 L1048 82 L1055 89 L1068 94 L1089 99 L1110 108Z"/><path d="M1174 120 L1171 138 L1153 153 L1130 165 L1110 174 L1095 184 L1084 195 L1070 204 L1052 210 L1032 211 L1014 210 L997 211 L980 215 L962 220 L942 223 L920 224 L897 223 L873 220 L849 214 L829 203 L819 187 L823 167 L839 147 L858 132 L870 120 L869 110 L859 97 L849 81 L846 64 L854 51 L869 40 L885 31 L900 20 L916 9 L935 -1 L957 -6 L980 -4 L1001 3 L1020 12 L1036 22 L1049 34 L1059 46 L1064 59 L1070 70 L1082 78 L1104 83 L1133 91 L1160 103Z"/><path d="M1224 120 L1214 142 L1190 160 L1161 174 L1139 186 L1124 200 L1110 214 L1092 225 L1069 231 L1045 232 L1022 232 L1001 234 L980 239 L957 246 L931 252 L903 253 L874 252 L844 248 L815 239 L792 224 L783 202 L792 176 L813 152 L834 134 L844 120 L838 107 L823 90 L810 69 L810 49 L823 33 L842 20 L861 8 L879 -5 L899 -21 L923 -33 L951 -38 L980 -34 L1006 -25 L1029 -13 L1049 0 L1064 15 L1075 30 L1083 45 L1094 57 L1112 65 L1143 71 L1180 81 L1211 98Z"/><path d="M1272 120 L1255 146 L1224 167 L1192 183 L1169 199 L1153 216 L1137 233 L1115 246 L1086 252 L1056 253 L1029 252 L1005 256 L980 265 L952 275 L920 281 L886 284 L850 282 L814 276 L780 264 L757 243 L751 215 L764 184 L789 157 L811 136 L816 120 L803 103 L783 82 L771 58 L774 34 L791 16 L815 1 L837 -14 L858 -32 L882 -51 L911 -65 L945 -69 L980 -64 L1011 -51 L1038 -36 L1060 -20 L1078 -3 L1092 15 L1103 31 L1119 43 L1146 51 L1186 59 L1230 72 L1263 93Z"/><path d="M1317 120 L1293 150 L1255 173 L1222 192 L1199 211 L1183 232 L1164 253 L1137 267 L1102 272 L1067 272 L1037 273 L1009 279 L980 292 L946 304 L908 313 L868 315 L826 312 L784 304 L747 288 L724 262 L722 227 L741 191 L768 161 L787 138 L785 120 L765 100 L741 74 L730 45 L738 20 L761 -1 L788 -18 L813 -37 L836 -59 L864 -82 L899 -97 L940 -100 L980 -91 L1016 -75 L1046 -57 L1071 -39 L1092 -19 L1108 0 L1123 17 L1146 28 L1183 36 L1232 45 L1282 62 L1315 88Z"/><path d="M1360 120 L1327 153 L1285 179 L1251 201 L1230 224 L1214 249 L1192 272 L1158 287 L1117 291 L1078 290 L1044 293 L1014 304 L980 320 L941 336 L896 346 L849 348 L800 344 L754 332 L715 311 L694 278 L696 238 L720 198 L748 165 L762 141 L752 120 L724 96 L698 66 L689 33 L703 5 L732 -17 L762 -37 L788 -60 L813 -88 L845 -114 L887 -130 L934 -130 L980 -118 L1020 -98 L1053 -77 L1081 -56 L1104 -35 L1124 -15 L1145 1 L1176 12 L1223 19 L1281 30 L1335 51 L1365 84Z"/><path d="M1399 120 L1359 156 L1314 184 L1281 210 L1262 237 L1245 267 L1218 292 L1178 306 L1131 309 L1088 308 L1052 314 L1018 329 L980 350 L934 369 L883 380 L829 382 L775 375 L724 360 L685 332 L667 293 L674 247 L701 203 L728 169 L735 143 L715 120 L680 92 L653 57 L649 21 L670 -9 L703 -33 L735 -57 L761 -85 L789 -118 L827 -147 L875 -162 L929 -159 L980 -142 L1024 -119 L1060 -95 L1091 -73 L1117 -51 L1141 -31 L1169 -16 L1209 -7 L1267 1 L1333 15 L1388 41 L1413 79Z"/><path d="M201 520 L197 524 L195 527 L194 530 L193 534 L190 537 L185 538 L180 539 L175 539 L172 540 L168 543 L165 546 L160 549 L154 551 L148 552 L142 551 L137 549 L133 545 L131 541 L131 536 L132 532 L133 528 L133 525 L129 523 L125 520 L122 516 L121 513 L123 509 L127 506 L130 503 L132 500 L134 495 L137 492 L143 490 L149 490 L155 492 L160 495 L164 497 L168 499 L171 500 L175 501 L179 502 L184 502 L191 503 L198 504 L204 507 L206 511 L205 516Z"/><path d="M240 520 L233 527 L229 533 L228 540 L226 547 L219 553 L210 556 L199 557 L190 557 L183 561 L177 567 L170 574 L160 580 L148 584 L136 584 L125 582 L114 577 L107 570 L103 561 L104 551 L106 542 L108 536 L104 531 L96 526 L88 520 L82 513 L83 505 L88 498 L94 493 L99 486 L102 478 L106 470 L114 463 L125 460 L138 461 L150 466 L160 471 L168 475 L176 478 L183 480 L190 482 L199 483 L211 483 L224 484 L238 488 L248 494 L251 502 L247 512Z"/><path d="M276 520 L268 530 L265 540 L263 551 L259 561 L248 569 L233 572 L217 573 L205 576 L196 582 L187 592 L175 604 L160 613 L142 617 L124 617 L107 612 L93 604 L82 593 L78 579 L79 565 L82 552 L81 543 L74 537 L61 529 L48 520 L42 509 L44 498 L53 488 L61 479 L67 469 L71 456 L78 443 L91 433 L108 430 L128 434 L146 441 L160 449 L172 455 L183 458 L194 460 L207 462 L221 463 L239 463 L260 465 L279 470 L292 481 L294 494 L287 508Z"/><path d="M311 520 L303 534 L300 547 L299 561 L292 575 L275 584 L254 588 L234 589 L219 594 L209 605 L197 620 L181 636 L160 648 L136 652 L112 649 L90 642 L72 630 L60 614 L55 596 L56 577 L58 562 L54 552 L41 543 L23 533 L7 520 L1 505 L7 490 L18 478 L28 465 L34 450 L39 433 L49 416 L67 404 L92 402 L119 409 L142 419 L160 429 L176 435 L191 438 L206 439 L224 440 L245 440 L270 441 L297 444 L321 453 L335 468 L335 486 L324 504Z"/><path d="M346 520 L338 537 L337 554 L335 572 L323 588 L301 598 L274 602 L251 605 L235 613 L223 629 L209 650 L187 670 L160 683 L130 686 L100 681 L74 670 L52 654 L39 634 L33 611 L34 590 L34 572 L25 560 L7 550 L-17 537 L-34 520 L-38 501 L-30 483 L-16 468 L-6 451 L-0 431 L5 409 L19 388 L45 376 L77 376 L110 386 L138 399 L160 409 L179 415 L198 417 L219 417 L242 417 L270 417 L302 418 L336 423 L363 436 L377 455 L374 479 L360 501Z"/><path d="M380 520 L375 540 L375 562 L371 583 L354 601 L325 611 L293 616 L267 621 L251 633 L238 656 L221 683 L194 706 L160 719 L123 720 L89 712 L58 697 L34 677 L19 652 L13 626 L13 601 L9 583 L-5 569 L-31 557 L-58 541 L-76 520 L-77 497 L-65 477 L-50 457 L-41 436 L-37 411 L-30 383 L-10 360 L23 349 L64 352 L103 366 L135 381 L160 391 L183 395 L207 395 L233 394 L262 392 L297 392 L336 393 L375 401 L404 419 L416 444 L410 472 L394 498Z"/><path d="M414 520 L412 544 L413 569 L406 593 L383 613 L347 623 L311 629 L284 637 L269 655 L255 685 L234 718 L201 744 L160 756 L117 754 L78 741 L44 722 L18 698 L1 669 L-5 639 L-8 613 L-17 594 L-38 579 L-70 564 L-101 545 L-118 520 L-115 494 L-100 470 L-85 447 L-78 421 L-75 390 L-65 358 L-39 333 L3 324 L51 331 L96 348 L131 364 L160 373 L187 374 L215 371 L247 368 L284 366 L325 365 L371 368 L414 380 L444 402 L453 432 L444 465 L427 495Z"/></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></symbol>
-  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M6 11H5v10h14V11h-1"/></symbol>
 </svg>
 
-<div class="wrap">
-  <nav>
-    <a class="brand" href="#"><span>S</span>Shimao</a>
-    <div class="navlinks">
-      <a href="#lacet">Lacet</a>
-      <a href="#windows">Windows</a>
-      <a href="https://github.com/ImShimao">GitHub</a>
-    </div>
-  </nav>
+<div class="page">
+  <div class="bar">
+    <span class="tag">@ImShimao</span>
+    <nav aria-label="Sections"><a href="#apps">Apps</a><a href="#avis">Ton avis</a><a href="https://github.com/ImShimao">GitHub</a></nav>
+  </div>
 
-  <header class="intro">
-    <span class="eyebrow"><i></i>Apps libres et gratuites</span>
-    <h1>Des apps qui gardent <em>tes données chez toi</em>.</h1>
-    <p class="lead">Je fais des outils simples pour le téléphone et pour Windows : sans compte, sans publicité, et dont le code est ouvert.</p>
-    <div class="actions">
-      <a class="btn btn--main" href="#lacet">Découvrir Lacet</a>
-      <a class="btn" href="#windows">Apps Windows</a>
-    </div>
-    <ul class="values">
-      <li><svg><use href="#i-check"/></svg>Sans compte</li>
-      <li><svg><use href="#i-check"/></svg>Sans publicité</li>
-      <li><svg><use href="#i-check"/></svg>Code source ouvert</li>
-    </ul>
+  <header class="hero">
+    <svg class="loop" viewBox="0 0 64 64" aria-hidden="true">
+      <path pathLength="1" d="M21 46C10 34 14 15 28 12C41 9 55 18 51 31C48 41 41 40 39 47C37 55 27 55 21 46" />
+      <circle cx="21" cy="46" r="5.4" /><circle class="dot" cx="21" cy="46" r="2.6" />
+    </svg>
+    <h1>Vins<span>.</span></h1>
+    <p class="lede">Des apps simples, pour courir, pédaler et garder ton PC en forme. <em>Elles tournent chez toi, pas chez moi.</em></p>
+    <ul class="facts"><li>gratuit</li><li>sans compte</li><li>sans pub</li><li>données sur ton appareil</li></ul>
   </header>
 
-  <section id="lacet">
-    <p class="kicker">Sur téléphone et sur le web</p>
-    <div class="feature">
-      <div>
-        <div class="apphead">
-          <img src="img/lacet.png" alt="" />
-          <div>
-            <h3>Lacet</h3>
-            <p>Course et vélo · OpenStreetMap</p>
+  <section id="apps">
+    <div class="sec"><b>01</b><h2>Lacet</h2></div>
+    <article class="card">
+      <div class="lacet">
+        <div>
+          <div class="head">
+            <img src="img/lacet.png" alt="" width="52" height="52" />
+            <div><h3>Lacet</h3><small>course à pied · vélo</small></div>
           </div>
-        </div>
-        <p class="desc">Des boucles qui partent de ta porte et y reviennent, notées selon la sécurité du tracé. Tout est calculé sur ton appareil.</p>
-        <div class="grades" aria-label="Les trois notes de sécurité">
-          <span class="grade g-a"><b>A</b>Très peu de trafic</span>
-          <span class="grade g-b"><b>B</b>Un peu exposée</span>
-          <span class="grade g-c"><b>C</b>Plus exposée</span>
-        </div>
-        <div class="split">
-          <div class="where">
-            <h4><svg><use href="#i-globe"/></svg>Sur le web</h4>
-            <ul><li>Chercher et comparer des boucles</li><li>Voir le détail et le dénivelé</li><li>Exporter en GPX</li></ul>
+          <p style="margin:14px 0 0;color:#d2d7d2">Des boucles de course à pied et de vélo qui partent de chez toi et y reviennent, notées A, B ou C selon la sécurité du tracé.</p>
+
+          <div class="switch" role="tablist" aria-label="Version de Lacet">
+            <button role="tab" id="t-web" aria-controls="p-web" aria-selected="true">Sur le web<small>incomplète</small></button>
+            <button role="tab" id="t-app" aria-controls="p-app" aria-selected="false" tabindex="-1">App iPhone<small>complète</small></button>
           </div>
-          <div class="where">
-            <h4><svg><use href="#i-phone"/></svg>Sur iPhone</h4>
-            <ul><li>Tout ce que fait le web</li><li>Guidage à la voix</li><li>Écran verrouillé, en poche</li></ul>
+
+          <div class="panel" id="p-web" role="tabpanel" aria-labelledby="t-web">
+            <ul class="can">
+              <li><svg><use href="#i-check"/></svg>Chercher et comparer des boucles</li>
+              <li><svg><use href="#i-check"/></svg>Voir la note, le détail et le dénivelé</li>
+              <li><svg><use href="#i-check"/></svg>Exporter en GPX pour ta montre</li>
+              <li class="no"><svg><use href="#i-x"/></svg>Pas de guidage pendant la sortie</li>
+            </ul>
+            <div class="btns">
+              <a class="btn btn--main" href="/lacet/"><svg><use href="#i-globe"/></svg>Ouvrir sur le web</a>
+            </div>
+            <p class="how">L'ajouter à l'écran d'accueil (iPhone)</p>
+            <ol class="steps">
+              <li><span>Ouvre la version web dans <b>Safari</b></span></li>
+              <li><span>Touche <b>Partager</b> <svg width="15" height="15" style="vertical-align:-2px;color:var(--accent)"><use href="#i-share"/></svg></span></li>
+              <li><span>Choisis <b>Sur l'écran d'accueil</b></span></li>
+            </ol>
           </div>
-        </div>
-        <div class="actions">
-          <a class="btn btn--main" href="/lacet/"><svg><use href="#i-globe"/></svg>Ouvrir sur le web</a>
-          <a class="btn" href="#installer"><svg><use href="#i-phone"/></svg>Installer sur iPhone</a>
-          <a class="btn" href="https://github.com/ImShimao/lacet"><svg><use href="#i-code"/></svg>Code</a>
+
+          <div class="panel" id="p-app" role="tabpanel" aria-labelledby="t-app" hidden>
+            <ul class="can">
+              <li><svg><use href="#i-check"/></svg>Tout ce que fait la version web</li>
+              <li><svg><use href="#i-check"/></svg>Guidage à la voix, écran verrouillé, téléphone en poche</li>
+              <li><svg><use href="#i-check"/></svg>Suivi en direct sur l'écran de verrouillage</li>
+              <li><svg><use href="#i-check"/></svg>Dénivelé mesuré au baromètre, historique des sorties</li>
+            </ul>
+            <p class="how">L'installer (sans App Store, sans Mac)</p>
+            <ol class="steps">
+              <li><span>Sur l'iPhone, installe <b>LocalDevVPN</b> depuis l'App Store et touche <b>Connect</b>.</span></li>
+              <li><span>Sur un PC Windows, installe <b>iTunes</b> (site d'Apple) puis <b>iloader</b> : il pose <b>SideStore</b> sur l'iPhone en un clic.</span></li>
+              <li><span>Dans SideStore, onglet <b>Sources</b>, touche <b>+</b> et colle :<br /><code>https://raw.githubusercontent.com/ImShimao/lacet/altstore/source.json</code></span></li>
+              <li><span>Installe Lacet, puis dans <b>Réglages › Général › VPN et gestion de l'appareil</b>, fais confiance à ton identifiant et active le <b>Mode développeur</b>.</span></li>
+            </ol>
+            <p class="tip">Un identifiant Apple gratuit suffit. Les mises à jour arrivent dans SideStore, onglet Mes apps. <a href="https://github.com/ImShimao/lacet#installation-">Guide détaillé</a></p>
+          </div>
         </div>
       </div>
-      <div class="phone">
-        <img src="img/lacet-web.png" alt="Lacet propose une boucle notée A de 10,4 km autour de Guebwiller" width="780" height="1688" />
-      </div>
-    </div>
+    </article>
   </section>
 
-  <section id="installer">
-    <p class="kicker">Installer Lacet sur iPhone</p>
-    <h2>Trois étapes, sans Mac.</h2>
-    <ol class="steps">
-      <li><h4>Installer SideStore</h4><p>Il signe l'app avec ton identifiant Apple, gratuitement.</p></li>
-      <li><h4>Ajouter la source Lacet</h4><p>Dans l'onglet Sources de SideStore, avec le lien donné dans le guide.</p></li>
-      <li><h4>Installer, puis mettre à jour</h4><p>Chaque nouvelle version arrive dans SideStore, sous Mes apps.</p></li>
-    </ol>
-    <p class="steps-foot">Le pas-à-pas complet est dans le <a href="https://github.com/ImShimao/lacet#installation-">guide d'installation</a>.</p>
-  </section>
-
-  <section id="windows">
-    <p class="kicker">Sur Windows</p>
-    <h2>Des petits outils pour le PC.</h2>
+  <section>
+    <div class="sec"><b>02</b><h2>Pour Windows</h2></div>
     <div class="grid">
       <article class="card">
-        <div class="card-top">
-          <img class="ico" src="img/quick-power.png" alt="" width="44" height="44" />
-          <div><h3>Quick Power</h3><small>Portable, sans installation</small></div>
+        <div class="head">
+          <img src="img/quick-power.png" alt="" width="52" height="52" />
+          <div><h3>Quick Power</h3><small>windows · portable</small></div>
         </div>
-        <p>Planifie l'arrêt, le redémarrage ou la veille du PC en quelques clics.</p>
-        <div class="actions">
-          <a class="btn btn--main btn--small" href="https://github.com/ImShimao/quick-power/releases/latest"><svg><use href="#i-down"/></svg>Télécharger</a>
-          <a class="btn btn--small" href="https://github.com/ImShimao/quick-power"><svg><use href="#i-code"/></svg>Code</a>
+        <p>Planifie l'arrêt, le redémarrage ou la veille de ton PC en quelques clics, sans rien installer.</p>
+        <div class="btns">
+          <a class="btn btn--main" href="https://github.com/ImShimao/quick-power/releases/latest"><svg><use href="#i-down"/></svg>Télécharger</a>
         </div>
       </article>
       <article class="card">
-        <div class="card-top">
-          <img class="ico" src="img/valorant.png" alt="" width="44" height="44" />
-          <div><h3>Valorant Config Manager</h3><small>Pour plusieurs comptes Riot</small></div>
+        <div class="head">
+          <img src="img/valorant.png" alt="" width="52" height="52" />
+          <div><h3>Valorant Config Manager</h3><small>windows · comptes riot</small></div>
         </div>
-        <p>Sauvegarde et transfère tes réglages Valorant (vidéo, viseur, sensibilité, touches) d'un compte à l'autre.</p>
-        <div class="actions">
-          <a class="btn btn--main btn--small" href="https://github.com/ImShimao/ValorantConfigManager/releases/latest"><svg><use href="#i-down"/></svg>Télécharger</a>
-          <a class="btn btn--small" href="https://github.com/ImShimao/ValorantConfigManager"><svg><use href="#i-code"/></svg>Code</a>
+        <p>Sauvegarde tes réglages Valorant (vidéo, viseur, sensibilité, touches) et passe-les d'un compte à l'autre.</p>
+        <div class="btns">
+          <a class="btn btn--main" href="https://github.com/ImShimao/ValorantConfigManager/releases/latest"><svg><use href="#i-down"/></svg>Télécharger</a>
         </div>
       </article>
     </div>
+  </section>
+
+  <section id="avis">
+    <div class="sec"><b>03</b><h2>Ton avis</h2></div>
+    <form class="card form" id="feedback" novalidate>
+      <p style="margin:0;color:#d2d7d2">Une idée, un bug, un truc qui t'agace ? Écris-le ici : je lis tout, sans passer par GitHub.</p>
+
+      <fieldset class="chips">
+        <legend>C'est…</legend>
+        <label><input type="radio" name="type" value="Idée" checked /><span>💡 Une idée</span></label>
+        <label><input type="radio" name="type" value="Bug" /><span>🐞 Un bug</span></label>
+        <label><input type="radio" name="type" value="Merci" /><span>👋 Un merci</span></label>
+        <label><input type="radio" name="type" value="Autre" /><span>Autre chose</span></label>
+      </fieldset>
+
+      <fieldset class="chips apps">
+        <legend>Ça concerne…</legend>
+        <label><input type="radio" name="app" value="Lacet" checked /><span><img src="img/lacet.png" alt="" />Lacet</span></label>
+        <label><input type="radio" name="app" value="Quick Power" /><span><img src="img/quick-power.png" alt="" />Quick Power</span></label>
+        <label><input type="radio" name="app" value="Valorant Config Manager" /><span><img src="img/valorant.png" alt="" />Valorant CM</span></label>
+        <label><input type="radio" name="app" value="Le site" /><span>Le site</span></label>
+        <label><input type="radio" name="app" value="Autre" /><span>Autre</span></label>
+      </fieldset>
+
+      <label id="device-field"><span>Sur quel appareil ? <small>(facultatif)</small></span>
+        <input class="field" name="appareil" type="text" maxlength="80" placeholder="iPhone 15, iOS 18…" />
+      </label>
+
+      <label>Ton message
+        <textarea class="field" name="message" required maxlength="2000" placeholder="Raconte-moi ton idée…"></textarea>
+        <small class="count" aria-live="off">0 / 2000</small>
+      </label>
+
+      <label><span>Ton contact <small>(facultatif)</small></span>
+        <input class="field" name="contact" type="text" autocomplete="email" maxlength="120" placeholder="e-mail ou pseudo, si tu veux une réponse" />
+      </label>
+
+      <input type="hidden" name="access_key" value="3e9c94ce-b55d-4722-b89a-2d41d8689a52" />
+      <input type="hidden" name="subject" value="Avis sur le site" />
+      <input type="hidden" name="from_name" value="Vins · le site" />
+      <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <button class="btn btn--main" type="submit"><svg><use href="#i-send"/></svg>Envoyer</button>
+      <p class="status" role="status" aria-live="polite"></p>
+      <p class="fine">Ton contact sert seulement à te répondre. Rien n'est revendu ni affiché.</p>
+    </form>
   </section>
 
   <footer>
-    <span>© Shimao · apps libres</span>
-    <a href="https://github.com/ImShimao">github.com/ImShimao</a>
+    <span>Vins · @ImShimao</span>
+    <span>Code visible sur <a href="https://github.com/ImShimao">GitHub</a>, à lire mais pas à reprendre. Tous droits réservés.</span>
   </footer>
 </div>
+
+<script>
+  // Web ou iPhone : deux onglets, flèches gauche/droite au clavier.
+  const tabs = [...document.querySelectorAll('[role="tab"]')]
+  const show = (tab) => tabs.forEach((t) => {
+    const on = t === tab
+    t.setAttribute('aria-selected', on)
+    t.tabIndex = on ? 0 : -1
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on
+  })
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t))
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]
+      show(next); next.focus()
+    })
+  })
+
+  // L'avis part chez Web3Forms, qui le renvoie par e-mail : le site, statique, n'a pas de serveur.
+  const form = document.getElementById('feedback')
+  const status = form.querySelector('.status')
+  const message = form.elements.message
+  const count = form.querySelector('.count')
+  const device = document.getElementById('device-field')
+  const HINTS = {
+    'Idée': 'Raconte-moi ton idée…',
+    'Bug': 'Que s\'est-il passé ? Qu\'est-ce que tu faisais juste avant ?',
+    'Merci': 'Ça fait plaisir, dis-moi ce qui t\'a plu…',
+    'Autre': 'Dis-moi tout…',
+  }
+  // Le placeholder et le champ « appareil » suivent le type : un bug sans appareil se reproduit mal.
+  const sync = () => {
+    const type = form.elements.type.value
+    message.placeholder = HINTS[type]
+    device.hidden = type !== 'Bug'
+    form.elements.subject.value = `${type} · ${form.elements.app.value}`
+  }
+  form.addEventListener('change', sync)
+  sync()
+  message.addEventListener('input', () => {
+    count.textContent = `${message.value.length} / 2000`
+    count.classList.toggle('near', message.value.length > 1800)
+  })
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    if (!message.value.trim()) {
+      status.className = 'status err'; status.textContent = 'Écris un message avant d\'envoyer.'
+      message.focus(); return
+    }
+    const button = form.querySelector('button[type="submit"]')
+    button.disabled = true; status.className = 'status'; status.textContent = 'Envoi…'
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      const body = await res.json().catch(() => ({}))
+      if (!res.ok || body.success === false) throw new Error(body.message || res.status)
+      form.reset(); sync(); count.textContent = '0 / 2000'
+      status.className = 'status ok'; status.textContent = 'Merci, c\'est envoyé ! Je te lis bientôt.'
+    } catch {
+      status.className = 'status err'; status.textContent = 'L\'envoi a échoué. Réessaie dans un moment.'
+    } finally { button.disabled = false }
+  })
+</script>
 </body>
 </html>
