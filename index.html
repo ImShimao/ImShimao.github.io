@@ -147,6 +147,35 @@
     .status.err { color: #ff8a8a; }
     .hp { position: absolute; left: -9999px; }
 
+    /* Appel à l'avis */
+    .cta { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .cta h3 { margin: 0; font: 800 1.2rem/1.2 var(--display); letter-spacing: -0.02em; }
+    .cta p { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .cta .btn { flex: none; padding: 10px 20px; }
+
+    /* La fenêtre de l'avis : centrée sur ordinateur, feuille du bas sur téléphone. */
+    dialog { width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--line-2);
+      border-radius: 22px; background: var(--card); color: var(--text); overflow: auto; }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px); }
+    dialog[open] { animation: rise .22s ease-out; }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+    .dlg-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
+    .dlg-head h3 { margin: 0; font: 800 1.25rem var(--display); letter-spacing: -0.02em; }
+    .x { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--card-2);
+      display: grid; place-items: center; cursor: pointer; color: var(--muted); }
+    .x svg { width: 18px; height: 18px; }
+    .x:hover { color: var(--text); }
+    dialog .form { padding: 18px 20px 20px; }
+    .select { position: relative; display: block; }
+    .select::after { content: ""; position: absolute; right: 15px; top: 50%; width: 8px; height: 8px; pointer-events: none;
+      border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); }
+    .select select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer; }
+    .copy { display: flex; width: fit-content; align-items: center; margin-top: 10px; padding: 7px 12px; border-radius: 10px;
+      border: 1px solid var(--line-2); background: var(--card-2); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+    .copy:hover { border-color: var(--accent); }
+    .copy.done { color: var(--accent); border-color: var(--accent); }
+
     footer { margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap;
       justify-content: space-between; gap: 10px 20px; color: var(--faint); font-size: 0.84rem; }
     footer a { color: var(--muted); }
@@ -155,7 +184,10 @@
     @media (max-width: 640px) {
       .bar nav { display: none; }
       .hero { padding-top: 56px; }
-      .grid { grid-template-columns: 1fr; }
+      .grid, .two { grid-template-columns: 1fr; }
+      .cta { flex-direction: column; align-items: stretch; }
+      dialog { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; border-radius: 22px 22px 0 0; border-bottom: 0; }
+      dialog .form { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
     }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; scroll-behavior: auto !important; }
@@ -179,6 +211,7 @@
   <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.2A8 8 0 1 1 20 12Z"/></symbol>
   <symbol id="i-dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
@@ -190,7 +223,7 @@
 <div class="page">
   <div class="bar">
     <span class="tag">@ImShimao</span>
-    <nav aria-label="Sections"><a href="#apps">Apps</a><a href="#avis">Ton avis</a><a href="https://github.com/ImShimao">GitHub</a></nav>
+    <nav aria-label="Sections"><a href="#apps">Apps</a><a href="#avis" data-open-feedback>Ton avis</a><a href="https://github.com/ImShimao">GitHub</a></nav>
   </div>
 
   <header class="hero">
@@ -248,7 +281,8 @@
             <ol class="steps">
               <li><span>Sur l'iPhone, installe <b>LocalDevVPN</b> depuis l'App Store et touche <b>Connect</b>.</span></li>
               <li><span>Sur un PC Windows, installe <b>iTunes</b> (site d'Apple) puis <b>iloader</b> : il pose <b>SideStore</b> sur l'iPhone en un clic.</span></li>
-              <li><span>Dans SideStore, onglet <b>Sources</b>, touche <b>+</b> et colle :<br /><code>https://raw.githubusercontent.com/ImShimao/lacet/altstore/source.json</code></span></li>
+              <li><span>Dans SideStore, onglet <b>Sources</b>, touche <b>+</b> et colle le lien de la source.
+                <button type="button" class="copy" data-copy="https://raw.githubusercontent.com/ImShimao/lacet/altstore/source.json"><svg class="ic"><use href="#i-copy"/></svg><span>Copier le lien</span></button></span></li>
               <li><span>Installe Lacet, puis dans <b>Réglages › Général › VPN et gestion de l'appareil</b>, fais confiance à ton identifiant et active le <b>Mode développeur</b>.</span></li>
             </ol>
             <p class="tip">Un identifiant Apple gratuit suffit. Les mises à jour arrivent dans SideStore, onglet Mes apps. <a href="https://github.com/ImShimao/lacet#installation-">Guide détaillé</a></p>
@@ -286,25 +320,40 @@
 
   <section id="avis">
     <div class="sec"><b>03</b><h2>Ton avis</h2></div>
-    <form class="card form" id="feedback" novalidate>
-      <p style="margin:0;color:#d2d7d2">Une idée, un bug, un truc qui t'agace ? Écris-le ici : je lis tout, sans passer par GitHub.</p>
+    <div class="card cta">
+      <div>
+        <h3>Une idée, un bug, un merci ?</h3>
+        <p>Dis-le-moi directement, sans compte et sans passer par GitHub. Je lis tout.</p>
+      </div>
+      <button type="button" class="btn btn--main" data-open-feedback><svg class="ic"><use href="#i-chat"/></svg>Donner mon avis</button>
+    </div>
+  </section>
 
-      <fieldset class="chips">
-        <legend>C'est…</legend>
-        <label><input type="radio" name="type" value="Idée" checked /><span><svg class="ic"><use href="#i-bulb"/></svg>Une idée</span></label>
-        <label><input type="radio" name="type" value="Bug" /><span><svg class="ic"><use href="#i-bug"/></svg>Un bug</span></label>
-        <label><input type="radio" name="type" value="Merci" /><span><svg class="ic"><use href="#i-heart"/></svg>Un merci</span></label>
-        <label><input type="radio" name="type" value="Autre" /><span><svg class="ic"><use href="#i-chat"/></svg>Autre chose</span></label>
-      </fieldset>
-
-      <fieldset class="chips apps">
-        <legend>Ça concerne…</legend>
-        <label><input type="radio" name="app" value="Lacet" checked /><span><img src="img/lacet.png" alt="" />Lacet</span></label>
-        <label><input type="radio" name="app" value="Quick Power" /><span><img src="img/quick-power.png" alt="" />Quick Power</span></label>
-        <label><input type="radio" name="app" value="Valorant Config Manager" /><span><img src="img/valorant.png" alt="" />Valorant CM</span></label>
-        <label><input type="radio" name="app" value="Le site" /><span><svg class="ic"><use href="#i-globe"/></svg>Le site</span></label>
-        <label><input type="radio" name="app" value="Autre" /><span><svg class="ic"><use href="#i-dots"/></svg>Autre</span></label>
-      </fieldset>
+  <dialog id="feedback-dialog" aria-labelledby="feedback-title">
+    <div class="dlg-head">
+      <h3 id="feedback-title">Donner mon avis</h3>
+      <button type="button" class="x" data-close-feedback aria-label="Fermer"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <form class="form" id="feedback" method="dialog" novalidate>
+      <div class="two">
+        <label>C'est…
+          <span class="select"><select class="field" name="type">
+            <option value="Idée">Une idée</option>
+            <option value="Bug">Un bug</option>
+            <option value="Merci">Un merci</option>
+            <option value="Autre">Autre chose</option>
+          </select></span>
+        </label>
+        <label>Ça concerne…
+          <span class="select"><select class="field" name="app">
+            <option>Lacet</option>
+            <option>Quick Power</option>
+            <option>Valorant Config Manager</option>
+            <option>Le site</option>
+            <option>Autre</option>
+          </select></span>
+        </label>
+      </div>
 
       <label id="device-field"><span>Sur quel appareil ? <small>(facultatif)</small></span>
         <input class="field" name="appareil" type="text" maxlength="80" placeholder="iPhone 15, iOS 18…" />
@@ -328,7 +377,7 @@
       <p class="status" role="status" aria-live="polite"></p>
       <p class="fine">Ton contact sert seulement à te répondre. Rien n'est revendu ni affiché.</p>
     </form>
-  </section>
+  </dialog>
 
   <footer>
     <span>Vins · @ImShimao</span>
@@ -353,6 +402,23 @@
       show(next); next.focus()
     })
   })
+
+  // La fenêtre de l'avis : bouton, lien du menu, ou adresse #avis.
+  const dialog = document.getElementById('feedback-dialog')
+  const openFeedback = (e) => { e?.preventDefault(); dialog.showModal(); dialog.querySelector('select').focus() }
+  document.querySelectorAll('[data-open-feedback]').forEach((b) => b.addEventListener('click', openFeedback))
+  document.querySelector('[data-close-feedback]').addEventListener('click', () => dialog.close())
+  // Toucher le fond sombre ferme la fenêtre, comme une feuille d'iOS.
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close() })
+  if (location.hash === '#avis') openFeedback()
+
+  // Le lien de la source SideStore, copié d'un geste.
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const label = b.querySelector('span')
+    try { await navigator.clipboard.writeText(b.dataset.copy) } catch { prompt('Copie ce lien :', b.dataset.copy); return }
+    b.classList.add('done'); label.textContent = 'Lien copié'
+    setTimeout(() => { b.classList.remove('done'); label.textContent = 'Copier le lien' }, 2200)
+  }))
 
   // L'avis part chez Web3Forms, qui le renvoie par e-mail : le site, statique, n'a pas de serveur.
   const form = document.getElementById('feedback')
