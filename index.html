@@ -57,6 +57,12 @@
     .lede { font: 600 clamp(24px, 5.6vw, 34px)/1.15 var(--display); letter-spacing: -0.02em; margin: 30px 0 0; max-width: 560px; }
     .lede em { font-style: normal; color: var(--muted); }
     .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .ic { width: 1.05em; height: 1.05em; flex: none; vertical-align: -0.17em; margin-right: 0.38em; }
+    .facts li, .head small, .chips span, .switch button { display: inline-flex; align-items: center; justify-content: center; }
+    .head small i { font-style: normal; margin: 0 0.45em; color: var(--faint); }
+    .facts li .ic { color: var(--accent); }
+    .switch button { flex-wrap: wrap; }
+    .switch button small { flex-basis: 100%; }
     .facts li { font: 600 0.86rem var(--sans); color: #d2d7d2; background: var(--card); border: 1px solid var(--line-2); border-radius: 999px; padding: 7px 14px; }
 
     /* Titres de section numérotés */
@@ -160,6 +166,19 @@
 <body>
 <svg class="topo" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M1026 120 L1028 125 L1026 129 L1021 132 L1015 135 L1010 137 L1006 139 L1002 141 L998 143 L993 143 L989 143 L984 143 L980 143 L976 144 L971 145 L966 145 L961 144 L955 143 L949 142 L943 140 L938 137 L937 133 L939 128 L944 123 L950 120 L953 117 L953 115 L951 111 L949 107 L950 103 L952 100 L956 98 L960 95 L964 93 L969 91 L974 89 L980 89 L986 90 L990 92 L995 94 L999 97 L1001 100 L1003 103 L1003 107 L1004 110 L1007 112 L1013 114 L1020 116Z"/><path d="M1074 120 L1077 129 L1071 138 L1060 144 L1048 148 L1039 152 L1032 157 L1025 162 L1016 165 L1007 166 L997 166 L988 166 L980 167 L971 169 L961 170 L951 170 L940 169 L929 168 L917 165 L905 161 L897 154 L896 145 L902 135 L913 126 L922 120 L926 115 L924 109 L919 102 L916 94 L918 86 L924 80 L932 75 L940 71 L949 65 L958 61 L969 58 L980 58 L991 60 L1001 64 L1009 69 L1016 75 L1022 81 L1024 88 L1026 95 L1029 100 L1036 103 L1049 107 L1063 112Z"/><path d="M1124 120 L1125 134 L1113 146 L1096 155 L1079 161 L1067 168 L1058 176 L1047 183 L1034 188 L1020 189 L1006 189 L993 189 L980 191 L967 194 L952 196 L936 197 L919 196 L902 193 L884 189 L867 182 L857 171 L858 156 L869 141 L884 129 L896 120 L898 112 L893 103 L885 92 L882 79 L886 68 L896 60 L908 53 L920 46 L932 37 L947 30 L963 26 L980 26 L996 31 L1011 38 L1023 45 L1033 53 L1041 63 L1045 73 L1048 82 L1055 89 L1068 94 L1089 99 L1110 108Z"/><path d="M1174 120 L1171 138 L1153 153 L1130 165 L1110 174 L1095 184 L1084 195 L1070 204 L1052 210 L1032 211 L1014 210 L997 211 L980 215 L962 220 L942 223 L920 224 L897 223 L873 220 L849 214 L829 203 L819 187 L823 167 L839 147 L858 132 L870 120 L869 110 L859 97 L849 81 L846 64 L854 51 L869 40 L885 31 L900 20 L916 9 L935 -1 L957 -6 L980 -4 L1001 3 L1020 12 L1036 22 L1049 34 L1059 46 L1064 59 L1070 70 L1082 78 L1104 83 L1133 91 L1160 103Z"/><path d="M1224 120 L1214 142 L1190 160 L1161 174 L1139 186 L1124 200 L1110 214 L1092 225 L1069 231 L1045 232 L1022 232 L1001 234 L980 239 L957 246 L931 252 L903 253 L874 252 L844 248 L815 239 L792 224 L783 202 L792 176 L813 152 L834 134 L844 120 L838 107 L823 90 L810 69 L810 49 L823 33 L842 20 L861 8 L879 -5 L899 -21 L923 -33 L951 -38 L980 -34 L1006 -25 L1029 -13 L1049 0 L1064 15 L1075 30 L1083 45 L1094 57 L1112 65 L1143 71 L1180 81 L1211 98Z"/><path d="M1272 120 L1255 146 L1224 167 L1192 183 L1169 199 L1153 216 L1137 233 L1115 246 L1086 252 L1056 253 L1029 252 L1005 256 L980 265 L952 275 L920 281 L886 284 L850 282 L814 276 L780 264 L757 243 L751 215 L764 184 L789 157 L811 136 L816 120 L803 103 L783 82 L771 58 L774 34 L791 16 L815 1 L837 -14 L858 -32 L882 -51 L911 -65 L945 -69 L980 -64 L1011 -51 L1038 -36 L1060 -20 L1078 -3 L1092 15 L1103 31 L1119 43 L1146 51 L1186 59 L1230 72 L1263 93Z"/><path d="M1317 120 L1293 150 L1255 173 L1222 192 L1199 211 L1183 232 L1164 253 L1137 267 L1102 272 L1067 272 L1037 273 L1009 279 L980 292 L946 304 L908 313 L868 315 L826 312 L784 304 L747 288 L724 262 L722 227 L741 191 L768 161 L787 138 L785 120 L765 100 L741 74 L730 45 L738 20 L761 -1 L788 -18 L813 -37 L836 -59 L864 -82 L899 -97 L940 -100 L980 -91 L1016 -75 L1046 -57 L1071 -39 L1092 -19 L1108 0 L1123 17 L1146 28 L1183 36 L1232 45 L1282 62 L1315 88Z"/><path d="M1360 120 L1327 153 L1285 179 L1251 201 L1230 224 L1214 249 L1192 272 L1158 287 L1117 291 L1078 290 L1044 293 L1014 304 L980 320 L941 336 L896 346 L849 348 L800 344 L754 332 L715 311 L694 278 L696 238 L720 198 L748 165 L762 141 L752 120 L724 96 L698 66 L689 33 L703 5 L732 -17 L762 -37 L788 -60 L813 -88 L845 -114 L887 -130 L934 -130 L980 -118 L1020 -98 L1053 -77 L1081 -56 L1104 -35 L1124 -15 L1145 1 L1176 12 L1223 19 L1281 30 L1335 51 L1365 84Z"/><path d="M1399 120 L1359 156 L1314 184 L1281 210 L1262 237 L1245 267 L1218 292 L1178 306 L1131 309 L1088 308 L1052 314 L1018 329 L980 350 L934 369 L883 380 L829 382 L775 375 L724 360 L685 332 L667 293 L674 247 L701 203 L728 169 L735 143 L715 120 L680 92 L653 57 L649 21 L670 -9 L703 -33 L735 -57 L761 -85 L789 -118 L827 -147 L875 -162 L929 -159 L980 -142 L1024 -119 L1060 -95 L1091 -73 L1117 -51 L1141 -31 L1169 -16 L1209 -7 L1267 1 L1333 15 L1388 41 L1413 79Z"/><path d="M201 520 L197 524 L195 527 L194 530 L193 534 L190 537 L185 538 L180 539 L175 539 L172 540 L168 543 L165 546 L160 549 L154 551 L148 552 L142 551 L137 549 L133 545 L131 541 L131 536 L132 532 L133 528 L133 525 L129 523 L125 520 L122 516 L121 513 L123 509 L127 506 L130 503 L132 500 L134 495 L137 492 L143 490 L149 490 L155 492 L160 495 L164 497 L168 499 L171 500 L175 501 L179 502 L184 502 L191 503 L198 504 L204 507 L206 511 L205 516Z"/><path d="M240 520 L233 527 L229 533 L228 540 L226 547 L219 553 L210 556 L199 557 L190 557 L183 561 L177 567 L170 574 L160 580 L148 584 L136 584 L125 582 L114 577 L107 570 L103 561 L104 551 L106 542 L108 536 L104 531 L96 526 L88 520 L82 513 L83 505 L88 498 L94 493 L99 486 L102 478 L106 470 L114 463 L125 460 L138 461 L150 466 L160 471 L168 475 L176 478 L183 480 L190 482 L199 483 L211 483 L224 484 L238 488 L248 494 L251 502 L247 512Z"/><path d="M276 520 L268 530 L265 540 L263 551 L259 561 L248 569 L233 572 L217 573 L205 576 L196 582 L187 592 L175 604 L160 613 L142 617 L124 617 L107 612 L93 604 L82 593 L78 579 L79 565 L82 552 L81 543 L74 537 L61 529 L48 520 L42 509 L44 498 L53 488 L61 479 L67 469 L71 456 L78 443 L91 433 L108 430 L128 434 L146 441 L160 449 L172 455 L183 458 L194 460 L207 462 L221 463 L239 463 L260 465 L279 470 L292 481 L294 494 L287 508Z"/><path d="M311 520 L303 534 L300 547 L299 561 L292 575 L275 584 L254 588 L234 589 L219 594 L209 605 L197 620 L181 636 L160 648 L136 652 L112 649 L90 642 L72 630 L60 614 L55 596 L56 577 L58 562 L54 552 L41 543 L23 533 L7 520 L1 505 L7 490 L18 478 L28 465 L34 450 L39 433 L49 416 L67 404 L92 402 L119 409 L142 419 L160 429 L176 435 L191 438 L206 439 L224 440 L245 440 L270 441 L297 444 L321 453 L335 468 L335 486 L324 504Z"/><path d="M346 520 L338 537 L337 554 L335 572 L323 588 L301 598 L274 602 L251 605 L235 613 L223 629 L209 650 L187 670 L160 683 L130 686 L100 681 L74 670 L52 654 L39 634 L33 611 L34 590 L34 572 L25 560 L7 550 L-17 537 L-34 520 L-38 501 L-30 483 L-16 468 L-6 451 L-0 431 L5 409 L19 388 L45 376 L77 376 L110 386 L138 399 L160 409 L179 415 L198 417 L219 417 L242 417 L270 417 L302 418 L336 423 L363 436 L377 455 L374 479 L360 501Z"/><path d="M380 520 L375 540 L375 562 L371 583 L354 601 L325 611 L293 616 L267 621 L251 633 L238 656 L221 683 L194 706 L160 719 L123 720 L89 712 L58 697 L34 677 L19 652 L13 626 L13 601 L9 583 L-5 569 L-31 557 L-58 541 L-76 520 L-77 497 L-65 477 L-50 457 L-41 436 L-37 411 L-30 383 L-10 360 L23 349 L64 352 L103 366 L135 381 L160 391 L183 395 L207 395 L233 394 L262 392 L297 392 L336 393 L375 401 L404 419 L416 444 L410 472 L394 498Z"/><path d="M414 520 L412 544 L413 569 L406 593 L383 613 L347 623 L311 629 L284 637 L269 655 L255 685 L234 718 L201 744 L160 756 L117 754 L78 741 L44 722 L18 698 L1 669 L-5 639 L-8 613 L-17 594 L-38 579 L-70 564 L-101 545 L-118 520 L-115 494 L-100 470 L-85 447 L-78 421 L-75 390 L-65 358 L-39 333 L3 324 L51 331 L96 348 L131 364 L160 373 L187 374 L215 371 L247 368 L284 366 L325 365 L371 368 L414 380 L444 402 L453 432 L444 465 L427 495Z"/></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-run" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="4.5" r="1.8"/><path d="M8 21l3-6 3 2v5M7 12l2.5-4 4 1 2.5 3.5 3 .5M11 15l1.5-6"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 9h6l3.5 8M12 17 9 9M14 6h2.5l1.5 3"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 10.5 4.5v7H3zM13 4.2 21 3v8.5h-8zM3 13h7.5v7L3 19zM13 13h8v8l-8-1.2z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8S11 4 8.5 4 6.5 7 8 8M12 8s1-4 3.5-4 2 3 .5 4"/></symbol>
+  <symbol id="i-user-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5M3 3l18 18"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="7" width="9" height="13" rx="4.5"/><path d="M12 11v9M9 4.5l1.5 2.5M15 4.5 13.5 7M3.5 13h4M16.5 13h4M4.5 8.5l3 2M19.5 8.5l-3 2M4.5 18.5l3-2M19.5 18.5l-3-2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.2A8 8 0 1 1 20 12Z"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
@@ -170,7 +189,7 @@
 
 <div class="page">
   <div class="bar">
-    <span class="tag">👋 @ImShimao</span>
+    <span class="tag">@ImShimao</span>
     <nav aria-label="Sections"><a href="#apps">Apps</a><a href="#avis">Ton avis</a><a href="https://github.com/ImShimao">GitHub</a></nav>
   </div>
 
@@ -181,23 +200,23 @@
     </svg>
     <h1>Vins<span>.</span></h1>
     <p class="lede">Des apps simples, pour courir, pédaler et garder ton PC en forme. <em>Elles tournent chez toi, pas chez moi.</em></p>
-    <ul class="facts"><li>🆓 Gratuit</li><li>🔓 Sans compte</li><li>🚫 Sans pub</li><li>📱 Données sur ton appareil</li></ul>
+    <ul class="facts"><li><svg class="ic"><use href="#i-gift"/></svg>Gratuit</li><li><svg class="ic"><use href="#i-user-off"/></svg>Sans compte</li><li><svg class="ic"><use href="#i-ban"/></svg>Sans pub</li><li><svg class="ic"><use href="#i-lock"/></svg>Données sur ton appareil</li></ul>
   </header>
 
   <section id="apps">
-    <div class="sec"><b>01</b><h2>Lacet 🏃</h2></div>
+    <div class="sec"><b>01</b><h2>Lacet</h2></div>
     <article class="card">
       <div class="lacet">
         <div>
           <div class="head">
             <img src="img/lacet.png" alt="" width="52" height="52" />
-            <div><h3>Lacet</h3><small>🏃 Course à pied · 🚴 Vélo</small></div>
+            <div><h3>Lacet</h3><small><svg class="ic"><use href="#i-run"/></svg>Course à pied <i>·</i> <svg class="ic"><use href="#i-bike"/></svg>Vélo</small></div>
           </div>
           <p style="margin:14px 0 0;color:#d2d7d2">Des boucles de course à pied et de vélo qui partent de chez toi et y reviennent, notées A, B ou C selon la sécurité du tracé.</p>
 
           <div class="switch" role="tablist" aria-label="Version de Lacet">
-            <button role="tab" id="t-web" aria-controls="p-web" aria-selected="true">🌐 Sur le web<small>incomplète</small></button>
-            <button role="tab" id="t-app" aria-controls="p-app" aria-selected="false" tabindex="-1">📱 App iPhone<small>complète</small></button>
+            <button role="tab" id="t-web" aria-controls="p-web" aria-selected="true"><svg class="ic"><use href="#i-globe"/></svg>Sur le web<small>incomplète</small></button>
+            <button role="tab" id="t-app" aria-controls="p-app" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-phone"/></svg>App iPhone<small>complète</small></button>
           </div>
 
           <div class="panel" id="p-web" role="tabpanel" aria-labelledby="t-web">
@@ -240,12 +259,12 @@
   </section>
 
   <section>
-    <div class="sec"><b>02</b><h2>Pour Windows 💻</h2></div>
+    <div class="sec"><b>02</b><h2>Pour Windows</h2></div>
     <div class="grid">
       <article class="card">
         <div class="head">
           <img src="img/quick-power.png" alt="" width="52" height="52" />
-          <div><h3>Quick Power</h3><small>🪟 Windows · portable</small></div>
+          <div><h3>Quick Power</h3><small><svg class="ic"><use href="#i-win"/></svg>Windows <i>·</i> portable</small></div>
         </div>
         <p>Planifie l'arrêt, le redémarrage ou la veille de ton PC en quelques clics, sans rien installer.</p>
         <div class="btns">
@@ -255,7 +274,7 @@
       <article class="card">
         <div class="head">
           <img src="img/valorant.png" alt="" width="52" height="52" />
-          <div><h3>Valorant Config Manager</h3><small>🪟 Windows · comptes Riot</small></div>
+          <div><h3>Valorant Config Manager</h3><small><svg class="ic"><use href="#i-win"/></svg>Windows <i>·</i> comptes Riot</small></div>
         </div>
         <p>Sauvegarde tes réglages Valorant (vidéo, viseur, sensibilité, touches) et passe-les d'un compte à l'autre.</p>
         <div class="btns">
@@ -266,16 +285,16 @@
   </section>
 
   <section id="avis">
-    <div class="sec"><b>03</b><h2>Ton avis 💬</h2></div>
+    <div class="sec"><b>03</b><h2>Ton avis</h2></div>
     <form class="card form" id="feedback" novalidate>
       <p style="margin:0;color:#d2d7d2">Une idée, un bug, un truc qui t'agace ? Écris-le ici : je lis tout, sans passer par GitHub.</p>
 
       <fieldset class="chips">
         <legend>C'est…</legend>
-        <label><input type="radio" name="type" value="Idée" checked /><span>💡 Une idée</span></label>
-        <label><input type="radio" name="type" value="Bug" /><span>🐞 Un bug</span></label>
-        <label><input type="radio" name="type" value="Merci" /><span>👋 Un merci</span></label>
-        <label><input type="radio" name="type" value="Autre" /><span>💬 Autre chose</span></label>
+        <label><input type="radio" name="type" value="Idée" checked /><span><svg class="ic"><use href="#i-bulb"/></svg>Une idée</span></label>
+        <label><input type="radio" name="type" value="Bug" /><span><svg class="ic"><use href="#i-bug"/></svg>Un bug</span></label>
+        <label><input type="radio" name="type" value="Merci" /><span><svg class="ic"><use href="#i-heart"/></svg>Un merci</span></label>
+        <label><input type="radio" name="type" value="Autre" /><span><svg class="ic"><use href="#i-chat"/></svg>Autre chose</span></label>
       </fieldset>
 
       <fieldset class="chips apps">
@@ -283,8 +302,8 @@
         <label><input type="radio" name="app" value="Lacet" checked /><span><img src="img/lacet.png" alt="" />Lacet</span></label>
         <label><input type="radio" name="app" value="Quick Power" /><span><img src="img/quick-power.png" alt="" />Quick Power</span></label>
         <label><input type="radio" name="app" value="Valorant Config Manager" /><span><img src="img/valorant.png" alt="" />Valorant CM</span></label>
-        <label><input type="radio" name="app" value="Le site" /><span>🌐 Le site</span></label>
-        <label><input type="radio" name="app" value="Autre" /><span>✨ Autre</span></label>
+        <label><input type="radio" name="app" value="Le site" /><span><svg class="ic"><use href="#i-globe"/></svg>Le site</span></label>
+        <label><input type="radio" name="app" value="Autre" /><span><svg class="ic"><use href="#i-dots"/></svg>Autre</span></label>
       </fieldset>
 
       <label id="device-field"><span>Sur quel appareil ? <small>(facultatif)</small></span>
