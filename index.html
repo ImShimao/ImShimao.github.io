@@ -27,7 +27,7 @@
     :root {
       --bg: #0d0c10; --card: #16141a; --card-2: #1f1c24; --line: #2a2630; --line-2: #39343f; --hover: #26222c;
       --text: #f3f1f6; --body: #d7d3de; --muted: #aaa4b3; --faint: #908a99;
-      --accent: #a5b4fc; --accent-hover: #c7d0fe; --pink: #f9a8d4; --accent-soft: rgba(165, 180, 252, 0.12); --accent-ink: #111536;
+      --accent: #a5b4fc; --accent-hover: #c7d0fe; --accent-soft: rgba(165, 180, 252, 0.12); --accent-ink: #111536;
       --display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
       --sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -59,13 +59,13 @@
     .hero { position: relative; padding: 72px 0 8px; }
     h1 { font: 800 clamp(84px, 24vw, 168px)/0.82 var(--display); letter-spacing: -0.055em; margin: 0; }
     /* Un vrai rond : le point de la police est un carré arrondi, collé au « s ». */
-    h1 .pt { display: inline-block; width: 0.17em; height: 0.17em; margin-left: 0.07em; border-radius: 50%; background: var(--pink); }
+    h1 .pt { display: inline-block; width: 0.17em; height: 0.17em; margin-left: 0.07em; border-radius: 50%; background: var(--accent); }
     /* La boucle qui se dessine, puis son point de départ : la signature de Lacet. */
     .loop { position: absolute; right: 0; top: 34px; width: clamp(120px, 32vw, 230px); overflow: visible; }
     .loop path { fill: none; stroke: var(--accent); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;
       stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s 0.3s cubic-bezier(.6,.1,.2,1) forwards; }
     .loop circle { fill: var(--bg); stroke: var(--accent); stroke-width: 3; }
-    .loop .dot { fill: var(--pink); stroke: none; }
+    .loop .dot { fill: var(--accent); stroke: none; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     .lede { font: 600 clamp(24px, 5.6vw, 34px)/1.15 var(--display); letter-spacing: -0.02em; margin: 30px 0 0; max-width: 560px; }
     .lede em { font-style: normal; color: var(--muted); }
