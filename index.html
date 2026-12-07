@@ -145,9 +145,9 @@
     .field:focus { outline: none; border-color: var(--accent); }
     textarea.field { min-height: 120px; resize: vertical; }
     .form label small { color: var(--faint); font-size: 0.8rem; }
-    .count { justify-self: end; font: 600 0.75rem var(--sans); color: var(--faint); }
-    .count.near { color: #ffc44d; }
-    .fine { margin: 0; font-size: 0.8rem; color: var(--faint); }
+    .count { display: none; justify-self: end; font: 600 0.75rem var(--sans); color: var(--faint); }
+    /* Le compteur n'apparaît qu'à l'approche de la limite : avant, il prenait une ligne pour rien. */
+    .count.near { display: block; color: #ffc44d; }
     #device-field[hidden] { display: none; }
     /* Le type d'avis en quatre gros boutons : un toucher, au lieu d'une liste à dérouler. */
     .kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
@@ -162,7 +162,8 @@
     .kinds label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
     /* La page derrière ne défile plus sous la fenêtre ouverte. */
     html:has(dialog[open]) { overflow: hidden; }
-    .status { font-size: 0.9rem; margin: 0; min-height: 1.4em; }
+    .status { font-size: 0.9rem; margin: 0 0 10px; text-align: center; }
+    .status:empty { display: none; }
     .status.ok { color: var(--accent); }
     .status.err { color: #ff8a8a; }
     .hp { position: absolute; left: -9999px; }
@@ -186,7 +187,11 @@
       display: grid; place-items: center; cursor: pointer; color: var(--muted); }
     .x svg { width: 18px; height: 18px; }
     .x:hover { color: var(--text); }
-    dialog .form { padding: 18px 20px 20px; }
+    dialog .form { padding: 18px 20px 0; }
+    /* « Envoyer » reste collé en bas de la feuille : on n'a jamais à défiler pour le trouver. */
+    .send { position: sticky; bottom: 0; margin: 0 -20px; padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+      background: var(--card); border-top: 1px solid var(--line); }
+    .send .btn { width: 100%; }
     .select { position: relative; display: block; }
     .select::after { content: ""; position: absolute; right: 15px; top: 50%; width: 8px; height: 8px; pointer-events: none;
       border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); }
@@ -207,7 +212,8 @@
       .grid { grid-template-columns: 1fr; }
       .cta { flex-direction: column; align-items: stretch; }
       dialog { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; border-radius: 22px 22px 0 0; border-bottom: 0; }
-      dialog .form { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+      .form { gap: 12px; }
+      textarea.field { min-height: 96px; }
       /* La poignée dit qu'on peut tirer la feuille vers le bas pour la fermer. */
       .dlg-head { padding-top: 24px; touch-action: none; }
       .dlg-head::before { content: ""; position: absolute; top: 8px; left: 50%; width: 38px; height: 5px; margin-left: -19px;
@@ -386,8 +392,8 @@
         <small class="count" aria-live="off">0 / 2000</small>
       </label>
 
-      <label><span>Ton contact <small>(facultatif)</small></span>
-        <input class="field" name="contact" type="text" autocomplete="email" maxlength="120" placeholder="E-mail ou pseudo, pour te répondre" />
+      <label><span>Ton contact <small>(facultatif, seulement pour te répondre)</small></span>
+        <input class="field" name="contact" type="text" autocomplete="email" maxlength="120" placeholder="E-mail ou pseudo" />
       </label>
 
       <input type="hidden" name="access_key" value="3e9c94ce-b55d-4722-b89a-2d41d8689a52" />
@@ -395,9 +401,10 @@
       <input type="hidden" name="from_name" value="Vins · le site" />
       <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-      <button class="btn btn--main" type="submit"><svg><use href="#i-send"/></svg>Envoyer</button>
-      <p class="status" role="status" aria-live="polite"></p>
-      <p class="fine">Ton contact sert seulement à te répondre. Rien n'est revendu ni affiché.</p>
+      <div class="send">
+        <p class="status" role="status" aria-live="polite"></p>
+        <button class="btn btn--main" type="submit"><svg><use href="#i-send"/></svg>Envoyer</button>
+      </div>
     </form>
   </dialog>
 
@@ -457,7 +464,7 @@
   sync()
   message.addEventListener('input', () => {
     count.textContent = `${message.value.length} / 2000`
-    count.classList.toggle('near', message.value.length > 1800)
+    count.classList.toggle('near', message.value.length > 1500)
   })
   // La fenêtre de l'avis : bouton, lien du menu, ou adresse #avis.
   const dialog = document.getElementById('feedback-dialog')
