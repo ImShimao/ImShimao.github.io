@@ -3,107 +3,259 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0a0f" />
   <title>Shimao · mes apps</title>
   <meta name="description" content="Des apps libres, sans compte ni publicité : Lacet sur iPhone et sur le web, et des outils pour Windows." />
   <link rel="icon" href="https://raw.githubusercontent.com/ImShimao/lacet/main/docs/images/icone.png" />
   <style>
     :root {
-      --bg: #0b0b10; --card: #15151c; --line: #26262f; --text: #ececf1; --muted: #9a9aa8;
-      --accent: #3ddc97; --radius: 18px;
-      font-family: system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
+      --bg: #0a0a0f; --surface: #121219; --surface-2: #181822; --line: #23232e; --line-2: #33333f;
+      --text: #f1f1f5; --muted: #a0a0ae; --faint: #6c6c7a;
+      --accent: #3ddc97; --accent-ink: #062014; --blue: #4f8cff;
+      --radius: 22px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.55; }
-    main { max-width: 960px; margin: 0 auto; padding: 72px 24px 48px; }
-    a { color: inherit; }
-    h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.03em; }
-    h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 64px 0 20px; font-weight: 600; }
-    h3 { margin: 0; font-size: 1.15rem; }
-    p { margin: 0; }
-    .lead { color: var(--muted); font-size: 1.15rem; max-width: 560px; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
-      border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
-    .btn:hover { border-color: var(--muted); }
-    .btn--main { background: var(--accent); border-color: var(--accent); color: #08130e; }
-    .btn--main:hover { filter: brightness(1.08); border-color: var(--accent); }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-
-    .hero { display: grid; grid-template-columns: 1fr 260px; gap: 40px; align-items: center;
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; }
-    .hero img.shot { width: 100%; border-radius: 22px; border: 1px solid var(--line); display: block; }
-    .badge { display: inline-flex; gap: 10px; align-items: center; margin-bottom: 14px; }
-    .badge img { width: 44px; height: 44px; border-radius: 11px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-    .tag { font-size: 0.8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
-    .note { color: var(--muted); font-size: 0.88rem; margin-top: 14px; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
-      display: flex; flex-direction: column; gap: 10px; }
-    .card p { color: var(--muted); font-size: 0.95rem; flex: 1; }
-    .card .actions { margin-top: 6px; }
-    .lang { font-size: 0.78rem; color: var(--muted); }
-
-    footer { color: var(--muted); font-size: 0.9rem; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); }
-    @media (max-width: 720px) {
-      main { padding-top: 48px; }
-      .hero { grid-template-columns: 1fr; padding: 24px; }
-      .hero img.shot { max-width: 260px; margin: 0 auto; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+    /* Une lueur douce derrière l'en-tête, aux couleurs de Lacet. */
+    body::before {
+      content: ""; position: absolute; inset: -200px 0 auto; height: 760px; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(600px 340px at 78% 38%, rgba(61, 220, 151, 0.16), transparent 70%),
+        radial-gradient(520px 300px at 18% 18%, rgba(79, 140, 255, 0.12), transparent 70%);
     }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Barre du haut */
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+    .brand span { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--blue)); color: var(--accent-ink); font-size: 0.95rem; }
+    .navlinks { display: flex; gap: 22px; font-size: 0.93rem; color: var(--muted); }
+    .navlinks a { text-decoration: none; }
+    .navlinks a:hover { color: var(--text); }
+
+    /* Boutons */
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px;
+      border: 1px solid var(--line-2); background: var(--surface); text-decoration: none; font-weight: 600;
+      font-size: 0.95rem; transition: border-color .15s, transform .15s, background .15s; white-space: nowrap; }
+    .btn:hover { border-color: var(--muted); transform: translateY(-1px); }
+    .btn svg { width: 17px; height: 17px; flex: none; }
+    .btn--main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .btn--main:hover { background: #5ae6a8; border-color: #5ae6a8; }
+    .btn--small { padding: 9px 14px; font-size: 0.88rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* En-tête */
+    .intro { padding: 64px 0 40px; max-width: 640px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted);
+      border: 1px solid var(--line); background: rgba(255,255,255,0.02); padding: 6px 12px; border-radius: 999px; }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    h1 { font-size: clamp(2.6rem, 7vw, 4.2rem); line-height: 1.02; letter-spacing: -0.045em; margin: 20px 0 18px; }
+    h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--blue));
+      -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--muted); font-size: 1.15rem; margin: 0 0 28px; }
+    .values { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 26px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.92rem; }
+    .values li { display: flex; align-items: center; gap: 7px; }
+    .values svg { width: 16px; height: 16px; color: var(--accent); }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .kicker { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--faint); font-weight: 600; margin: 0 0 10px; }
+    h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 28px; }
+
+    /* Lacet */
+    .feature { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
+      background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--line);
+      border-radius: 28px; padding: 44px; position: relative; overflow: hidden; }
+    .feature::after { content: ""; position: absolute; width: 420px; height: 420px; right: -80px; top: -60px;
+      background: radial-gradient(circle, rgba(61,220,151,0.18), transparent 65%); pointer-events: none; }
+    .apphead { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .apphead img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+    .apphead h3 { font-size: 1.6rem; letter-spacing: -0.02em; margin: 0; line-height: 1.1; }
+    .apphead p { margin: 2px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .feature > div > p.desc { color: var(--muted); font-size: 1.04rem; margin: 0 0 22px; }
+    .grades { display: flex; gap: 8px; margin: 0 0 24px; }
+    .grade { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted);
+      background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px 6px 6px; }
+    .grade b { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; font-size: 0.85rem; }
+    .g-a b { background: rgba(61,220,151,.16); color: var(--accent); }
+    .g-b b { background: rgba(255,196,77,.16); color: #ffc44d; }
+    .g-c b { background: rgba(255,110,110,.16); color: #ff6e6e; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 26px; }
+    .where { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: rgba(0,0,0,0.18); }
+    .where h4 { margin: 0 0 6px; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+    .where h4 svg { width: 16px; height: 16px; color: var(--accent); }
+    .where ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.88rem; }
+    .phone { position: relative; z-index: 1; justify-self: center; width: min(100%, 290px);
+      padding: 10px; border-radius: 44px; background: #050507; border: 1px solid var(--line-2);
+      box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03) inset; transform: rotate(2deg); }
+    .phone img { display: block; width: 100%; height: auto; border-radius: 34px; }
+
+    /* Installer */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; margin: 0; padding: 0; list-style: none; }
+    .steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+      background: var(--surface-2); border: 1px solid var(--line-2); font-weight: 700; font-size: 0.9rem; margin-bottom: 14px; }
+    .steps h4 { margin: 0 0 6px; font-size: 1rem; }
+    .steps p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .steps-foot { margin-top: 18px; color: var(--faint); font-size: 0.88rem; }
+
+    /* Windows */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+      display: flex; flex-direction: column; gap: 12px; transition: border-color .15s, transform .15s; }
+    .card:hover { border-color: var(--line-2); transform: translateY(-2px); }
+    .card-top { display: flex; align-items: center; gap: 12px; }
+    .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+    .ico svg { width: 22px; height: 22px; }
+    .card h3 { margin: 0; font-size: 1.1rem; letter-spacing: -0.01em; }
+    .card small { color: var(--faint); font-size: 0.8rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1; }
+
+    footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0 40px; color: var(--faint); font-size: 0.9rem;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .feature { grid-template-columns: 1fr; padding: 28px; gap: 36px; }
+      .phone { transform: none; width: min(100%, 260px); }
+      .steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .navlinks { display: none; }
+      .intro { padding-top: 36px; }
+      .split { grid-template-columns: 1fr; }
+      .grades { flex-wrap: wrap; }
+      .btn { flex: 1 1 auto; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>Shimao</h1>
-    <p class="lead">Je fais des apps libres, sans compte ni publicité, qui gardent tes données chez toi.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.6a8 8 0 1 0 11.4 0"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+</svg>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><span>S</span>Shimao</a>
+    <div class="navlinks">
+      <a href="#lacet">Lacet</a>
+      <a href="#windows">Windows</a>
+      <a href="https://github.com/ImShimao">GitHub</a>
+    </div>
+  </nav>
+
+  <header class="intro">
+    <span class="eyebrow"><i></i>Apps libres et gratuites</span>
+    <h1>Des apps qui gardent <em>tes données chez toi</em>.</h1>
+    <p class="lead">Je fais des outils simples pour le téléphone et pour Windows : sans compte, sans publicité, et dont le code est ouvert.</p>
+    <div class="actions">
+      <a class="btn btn--main" href="#lacet">Découvrir Lacet</a>
+      <a class="btn" href="#windows">Apps Windows</a>
+    </div>
+    <ul class="values">
+      <li><svg><use href="#i-check"/></svg>Sans compte</li>
+      <li><svg><use href="#i-check"/></svg>Sans publicité</li>
+      <li><svg><use href="#i-check"/></svg>Code source ouvert</li>
+    </ul>
   </header>
 
-  <h2>Sur téléphone</h2>
-  <section class="hero">
-    <div>
-      <div class="badge">
-        <img src="https://raw.githubusercontent.com/ImShimao/lacet/main/docs/images/icone.png" alt="" />
-        <h3>Lacet</h3>
+  <section id="lacet">
+    <p class="kicker">Sur téléphone et sur le web</p>
+    <div class="feature">
+      <div>
+        <div class="apphead">
+          <img src="https://raw.githubusercontent.com/ImShimao/lacet/main/docs/images/icone.png" alt="" />
+          <div>
+            <h3>Lacet</h3>
+            <p>Course et vélo · OpenStreetMap</p>
+          </div>
+        </div>
+        <p class="desc">Des boucles qui partent de ta porte et y reviennent, notées selon la sécurité du tracé. Tout est calculé sur ton appareil.</p>
+        <div class="grades" aria-label="Les trois notes de sécurité">
+          <span class="grade g-a"><b>A</b>Très peu de trafic</span>
+          <span class="grade g-b"><b>B</b>Un peu exposée</span>
+          <span class="grade g-c"><b>C</b>Plus exposée</span>
+        </div>
+        <div class="split">
+          <div class="where">
+            <h4><svg><use href="#i-globe"/></svg>Sur le web</h4>
+            <ul><li>Chercher et comparer des boucles</li><li>Voir le détail et le dénivelé</li><li>Exporter en GPX</li></ul>
+          </div>
+          <div class="where">
+            <h4><svg><use href="#i-phone"/></svg>Sur iPhone</h4>
+            <ul><li>Tout ce que fait le web</li><li>Guidage à la voix</li><li>Écran verrouillé, en poche</li></ul>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn--main" href="/lacet/"><svg><use href="#i-globe"/></svg>Ouvrir sur le web</a>
+          <a class="btn" href="#installer"><svg><use href="#i-phone"/></svg>Installer sur iPhone</a>
+          <a class="btn" href="https://github.com/ImShimao/lacet"><svg><use href="#i-code"/></svg>Code</a>
+        </div>
       </div>
-      <p>Des boucles de course et de vélo qui reviennent à ta porte, notées A, B ou C selon la sécurité du tracé.
-        Sur le web, cherche et compare tes boucles, puis exporte-les en GPX. Sur iPhone, l'app te guide à la voix, écran verrouillé.</p>
-      <div class="tags"><span class="tag">Course &amp; vélo</span><span class="tag">OpenStreetMap</span><span class="tag">Tout calculé sur l'appareil</span></div>
-      <div class="actions">
-        <a class="btn btn--main" href="/lacet/">Ouvrir sur le web</a>
-        <a class="btn" href="https://github.com/ImShimao/lacet#installation-">Installer sur iPhone</a>
-        <a class="btn" href="https://github.com/ImShimao/lacet">Code source</a>
+      <div class="phone">
+        <img src="lacet-web.png" alt="Lacet propose une boucle notée A de 10,4 km autour de Guebwiller" width="780" height="1688" />
       </div>
-      <p class="note">La version web prépare la sortie. Le guidage pendant la course est réservé à l'app iPhone, car Safari coupe le GPS et la voix quand l'écran se verrouille.</p>
     </div>
-    <img class="shot" src="lacet-web.png" alt="Lacet propose des boucles notées autour du départ" />
   </section>
 
-  <h2>Sur Windows</h2>
-  <section class="grid">
-    <article class="card">
-      <h3>Quick Power</h3>
-      <p>Planifie l'arrêt, le redémarrage ou la veille du PC. Portable, sans installation.</p>
-      <span class="lang">JavaScript</span>
-      <div class="actions">
-        <a class="btn btn--main" href="https://github.com/ImShimao/quick-power/releases/latest">Télécharger</a>
-        <a class="btn" href="https://github.com/ImShimao/quick-power">Code source</a>
-      </div>
-    </article>
-    <article class="card">
-      <h3>Valorant Config Manager</h3>
-      <p>Sauvegarde et transfère les réglages Valorant (vidéo, viseur, sensibilité, touches) entre plusieurs comptes Riot.</p>
-      <span class="lang">Python</span>
-      <div class="actions">
-        <a class="btn btn--main" href="https://github.com/ImShimao/ValorantConfigManager/releases/latest">Télécharger</a>
-        <a class="btn" href="https://github.com/ImShimao/ValorantConfigManager">Code source</a>
-      </div>
-    </article>
+  <section id="installer">
+    <p class="kicker">Installer Lacet sur iPhone</p>
+    <h2>Trois étapes, sans Mac.</h2>
+    <ol class="steps">
+      <li><h4>Installer SideStore</h4><p>Il signe l'app avec ton identifiant Apple, gratuitement.</p></li>
+      <li><h4>Ajouter la source Lacet</h4><p>Dans l'onglet Sources de SideStore, avec le lien donné dans le guide.</p></li>
+      <li><h4>Installer, puis mettre à jour</h4><p>Chaque nouvelle version arrive dans SideStore, sous Mes apps.</p></li>
+    </ol>
+    <p class="steps-foot">Le pas-à-pas complet est dans le <a href="https://github.com/ImShimao/lacet#installation-">guide d'installation</a>.</p>
+  </section>
+
+  <section id="windows">
+    <p class="kicker">Sur Windows</p>
+    <h2>Des petits outils pour le PC.</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="card-top">
+          <div class="ico" style="background:rgba(255,196,77,.14);color:#ffc44d"><svg><use href="#i-power"/></svg></div>
+          <div><h3>Quick Power</h3><small>Portable, sans installation</small></div>
+        </div>
+        <p>Planifie l'arrêt, le redémarrage ou la veille du PC en quelques clics.</p>
+        <div class="actions">
+          <a class="btn btn--main btn--small" href="https://github.com/ImShimao/quick-power/releases/latest"><svg><use href="#i-down"/></svg>Télécharger</a>
+          <a class="btn btn--small" href="https://github.com/ImShimao/quick-power"><svg><use href="#i-code"/></svg>Code</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-top">
+          <div class="ico" style="background:rgba(255,110,110,.14);color:#ff6e6e"><svg><use href="#i-sliders"/></svg></div>
+          <div><h3>Valorant Config Manager</h3><small>Pour plusieurs comptes Riot</small></div>
+        </div>
+        <p>Sauvegarde et transfère tes réglages Valorant (vidéo, viseur, sensibilité, touches) d'un compte à l'autre.</p>
+        <div class="actions">
+          <a class="btn btn--main btn--small" href="https://github.com/ImShimao/ValorantConfigManager/releases/latest"><svg><use href="#i-down"/></svg>Télécharger</a>
+          <a class="btn btn--small" href="https://github.com/ImShimao/ValorantConfigManager"><svg><use href="#i-code"/></svg>Code</a>
+        </div>
+      </article>
+    </div>
   </section>
 
   <footer>
-    Tout est libre et sur <a href="https://github.com/ImShimao">GitHub</a>.
+    <span>© Shimao · apps libres</span>
+    <a href="https://github.com/ImShimao">github.com/ImShimao</a>
   </footer>
-</main>
+</div>
 </body>
 </html>
