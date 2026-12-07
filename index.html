@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0a0a0f" />
   <title>Shimao · mes apps</title>
   <meta name="description" content="Des apps libres, sans compte ni publicité : Lacet sur iPhone et sur le web, et des outils pour Windows." />
-  <link rel="icon" href="https://raw.githubusercontent.com/ImShimao/lacet/main/docs/images/icone.png" />
+  <link rel="icon" href="img/lacet.png" />
   <style>
     :root {
       --bg: #0a0a0f; --surface: #121219; --surface-2: #181822; --line: #23232e; --line-2: #33333f;
@@ -112,8 +112,7 @@
       display: flex; flex-direction: column; gap: 12px; transition: border-color .15s, transform .15s; }
     .card:hover { border-color: var(--line-2); transform: translateY(-2px); }
     .card-top { display: flex; align-items: center; gap: 12px; }
-    .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; }
-    .ico svg { width: 22px; height: 22px; }
+    .ico { width: 44px; height: 44px; border-radius: 11px; flex: none; }
     .card h3 { margin: 0; font-size: 1.1rem; letter-spacing: -0.01em; }
     .card small { color: var(--faint); font-size: 0.8rem; }
     .card p { margin: 0; color: var(--muted); font-size: 0.95rem; flex: 1; }
@@ -125,12 +124,11 @@
     @media (max-width: 860px) {
       .feature { grid-template-columns: 1fr; padding: 28px; gap: 36px; }
       .phone { transform: none; width: min(100%, 260px); }
-      .steps { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
       .navlinks { display: none; }
       .intro { padding-top: 36px; }
-      .split { grid-template-columns: 1fr; }
+      .split, .steps { grid-template-columns: 1fr; }
       .grades { flex-wrap: wrap; }
       .btn { flex: 1 1 auto; justify-content: center; }
     }
@@ -144,8 +142,6 @@
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
-  <symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.6a8 8 0 1 0 11.4 0"/></symbol>
-  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
 </svg>
 
 <div class="wrap">
@@ -178,7 +174,7 @@
     <div class="feature">
       <div>
         <div class="apphead">
-          <img src="https://raw.githubusercontent.com/ImShimao/lacet/main/docs/images/icone.png" alt="" />
+          <img src="img/lacet.png" alt="" />
           <div>
             <h3>Lacet</h3>
             <p>Course et vélo · OpenStreetMap</p>
@@ -207,7 +203,7 @@
         </div>
       </div>
       <div class="phone">
-        <img src="lacet-web.png" alt="Lacet propose une boucle notée A de 10,4 km autour de Guebwiller" width="780" height="1688" />
+        <img src="img/lacet-web.png" alt="Lacet propose une boucle notée A de 10,4 km autour de Guebwiller" width="780" height="1688" />
       </div>
     </div>
   </section>
@@ -229,7 +225,7 @@
     <div class="grid">
       <article class="card">
         <div class="card-top">
-          <div class="ico" style="background:rgba(255,196,77,.14);color:#ffc44d"><svg><use href="#i-power"/></svg></div>
+          <img class="ico" src="img/quick-power.png" alt="" width="44" height="44" />
           <div><h3>Quick Power</h3><small>Portable, sans installation</small></div>
         </div>
         <p>Planifie l'arrêt, le redémarrage ou la veille du PC en quelques clics.</p>
@@ -240,7 +236,7 @@
       </article>
       <article class="card">
         <div class="card-top">
-          <div class="ico" style="background:rgba(255,110,110,.14);color:#ff6e6e"><svg><use href="#i-sliders"/></svg></div>
+          <img class="ico" src="img/valorant.png" alt="" width="44" height="44" />
           <div><h3>Valorant Config Manager</h3><small>Pour plusieurs comptes Riot</small></div>
         </div>
         <p>Sauvegarde et transfère tes réglages Valorant (vidéo, viseur, sensibilité, touches) d'un compte à l'autre.</p>
