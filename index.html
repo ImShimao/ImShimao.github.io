@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shimao · mes apps</title>
+  <meta name="description" content="Des apps libres, sans compte ni publicité : Lacet sur iPhone et sur le web, et des outils pour Windows." />
+  <link rel="icon" href="https://raw.githubusercontent.com/ImShimao/lacet/main/docs/images/icone.png" />
+  <style>
+    :root {
+      --bg: #0b0b10; --card: #15151c; --line: #26262f; --text: #ececf1; --muted: #9a9aa8;
+      --accent: #3ddc97; --radius: 18px;
+      font-family: system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.55; }
+    main { max-width: 960px; margin: 0 auto; padding: 72px 24px 48px; }
+    a { color: inherit; }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; margin: 0 0 16px; letter-spacing: -0.03em; }
+    h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 64px 0 20px; font-weight: 600; }
+    h3 { margin: 0; font-size: 1.15rem; }
+    p { margin: 0; }
+    .lead { color: var(--muted); font-size: 1.15rem; max-width: 560px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
+      border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    .btn:hover { border-color: var(--muted); }
+    .btn--main { background: var(--accent); border-color: var(--accent); color: #08130e; }
+    .btn--main:hover { filter: brightness(1.08); border-color: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    .hero { display: grid; grid-template-columns: 1fr 260px; gap: 40px; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; }
+    .hero img.shot { width: 100%; border-radius: 22px; border: 1px solid var(--line); display: block; }
+    .badge { display: inline-flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .badge img { width: 44px; height: 44px; border-radius: 11px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag { font-size: 0.8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+    .note { color: var(--muted); font-size: 0.88rem; margin-top: 14px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+      display: flex; flex-direction: column; gap: 10px; }
+    .card p { color: var(--muted); font-size: 0.95rem; flex: 1; }
+    .card .actions { margin-top: 6px; }
+    .lang { font-size: 0.78rem; color: var(--muted); }
+
+    footer { color: var(--muted); font-size: 0.9rem; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); }
+    @media (max-width: 720px) {
+      main { padding-top: 48px; }
+      .hero { grid-template-columns: 1fr; padding: 24px; }
+      .hero img.shot { max-width: 260px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Shimao</h1>
+    <p class="lead">Je fais des apps libres, sans compte ni publicité, qui gardent tes données chez toi.</p>
+  </header>
+
+  <h2>Sur téléphone</h2>
+  <section class="hero">
+    <div>
+      <div class="badge">
+        <img src="https://raw.githubusercontent.com/ImShimao/lacet/main/docs/images/icone.png" alt="" />
+        <h3>Lacet</h3>
+      </div>
+      <p>Des boucles de course et de vélo qui reviennent à ta porte, notées A, B ou C selon la sécurité du tracé.
+        Sur le web, cherche et compare tes boucles, puis exporte-les en GPX. Sur iPhone, l'app te guide à la voix, écran verrouillé.</p>
+      <div class="tags"><span class="tag">Course &amp; vélo</span><span class="tag">OpenStreetMap</span><span class="tag">Tout calculé sur l'appareil</span></div>
+      <div class="actions">
+        <a class="btn btn--main" href="/lacet/">Ouvrir sur le web</a>
+        <a class="btn" href="https://github.com/ImShimao/lacet#installation-">Installer sur iPhone</a>
+        <a class="btn" href="https://github.com/ImShimao/lacet">Code source</a>
+      </div>
+      <p class="note">La version web prépare la sortie. Le guidage pendant la course est réservé à l'app iPhone, car Safari coupe le GPS et la voix quand l'écran se verrouille.</p>
+    </div>
+    <img class="shot" src="https://raw.githubusercontent.com/ImShimao/lacet/main/docs/images/1-boucles.png" alt="Lacet propose des boucles notées autour du départ" />
+  </section>
+
+  <h2>Sur Windows</h2>
+  <section class="grid">
+    <article class="card">
+      <h3>Veritas</h3>
+      <p>Analyse une annonce (Leboncoin, Vinted, eBay…), mesure le risque d'arnaque et explique chaque conclusion. 100 % local.</p>
+      <span class="lang">TypeScript</span>
+      <div class="actions">
+        <a class="btn btn--main" href="https://github.com/ImShimao/veritas/releases/latest">Télécharger</a>
+        <a class="btn" href="https://github.com/ImShimao/veritas">Code source</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Vitalis</h3>
+      <p>Diagnostic du PC Windows, pilotes et mises à jour, en français.</p>
+      <span class="lang">C# · WinUI 3</span>
+      <div class="actions">
+        <a class="btn btn--main" href="https://github.com/ImShimao/Vitalis/releases/latest">Télécharger</a>
+        <a class="btn" href="https://github.com/ImShimao/Vitalis">Code source</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>sharescreen</h3>
+      <p>Affiche et contrôle une tablette Android ou un iPhone sur Windows 11, par USB.</p>
+      <span class="lang">Rust</span>
+      <div class="actions">
+        <a class="btn btn--main" href="https://github.com/ImShimao/sharescreen/releases/latest">Télécharger</a>
+        <a class="btn" href="https://github.com/ImShimao/sharescreen">Code source</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Quick Power</h3>
+      <p>Planifie l'arrêt, le redémarrage ou la veille du PC. Portable, sans installation.</p>
+      <span class="lang">JavaScript</span>
+      <div class="actions">
+        <a class="btn btn--main" href="https://github.com/ImShimao/quick-power/releases/latest">Télécharger</a>
+        <a class="btn" href="https://github.com/ImShimao/quick-power">Code source</a>
+      </div>
+    </article>
+    <article class="card">
+      <h3>Valorant Config Manager</h3>
+      <p>Sauvegarde et transfère les réglages Valorant (vidéo, viseur, sensibilité, touches) entre plusieurs comptes Riot.</p>
+      <span class="lang">Python</span>
+      <div class="actions">
+        <a class="btn btn--main" href="https://github.com/ImShimao/ValorantConfigManager/releases/latest">Télécharger</a>
+        <a class="btn" href="https://github.com/ImShimao/ValorantConfigManager">Code source</a>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    Tout est libre et sur <a href="https://github.com/ImShimao">GitHub</a>.
+  </footer>
+</main>
+</body>
+</html>
