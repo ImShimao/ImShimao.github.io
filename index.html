@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0c0d0c" />
+  <meta name="theme-color" content="#0d0c10" />
   <title>Vins · mes apps</title>
   <meta name="description" content="Mes apps : Lacet pour courir et pédaler, sur iPhone et sur le web, et des outils pour Windows. Gratuites, sans compte ni publicité." />
   <link rel="canonical" href="https://imshimao.github.io/" />
@@ -25,9 +25,9 @@
   <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
-      --bg: #0c0d0c; --card: #151716; --card-2: #1d201e; --line: #262a27; --line-2: #343935;
-      --text: #f0f2ee; --muted: #a1a8a2; --faint: #8b928c;
-      --accent: #c084fc; --pink: #f472b6; --accent-soft: rgba(192, 132, 252, 0.12); --accent-ink: #1a0729;
+      --bg: #0d0c10; --card: #16141a; --card-2: #1f1c24; --line: #2a2630; --line-2: #39343f; --hover: #26222c;
+      --text: #f3f1f6; --body: #d7d3de; --muted: #aaa4b3; --faint: #908a99;
+      --accent: #c084fc; --accent-hover: #d0a2fd; --pink: #f472b6; --accent-soft: rgba(192, 132, 252, 0.12); --accent-ink: #1a0729;
       --display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
       --sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
       --mono: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -76,14 +76,14 @@
     .facts li .ic { color: var(--accent); }
     .switch button { flex-wrap: wrap; }
     .switch button small { flex-basis: 100%; }
-    .facts li { font: 600 0.86rem var(--sans); color: #d2d7d2; background: var(--card); border: 1px solid var(--line-2); border-radius: 999px; padding: 7px 14px; }
+    .facts li { font: 600 0.86rem var(--sans); color: var(--body); background: var(--card); border: 1px solid var(--line-2); border-radius: 999px; padding: 7px 14px; }
 
     /* Titres de section numérotés */
     section { margin-top: 64px; scroll-margin-top: 20px; }
-    .sec { display: flex; align-items: baseline; gap: 12px; margin: 0 0 18px; }
+    .sec { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
     .sec b { font: 700 0.85rem var(--mono); color: var(--accent); }
     .sec h2 { font: 800 clamp(26px, 6vw, 34px)/1.1 var(--display); letter-spacing: -0.03em; margin: 0; }
-    .sec::after { content: ""; flex: 1; height: 1px; background: var(--line); transform: translateY(-6px); }
+    .sec::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
     /* Cartes */
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
@@ -91,16 +91,16 @@
     .head img { width: 52px; height: 52px; border-radius: 13px; flex: none; }
     .head h3 { margin: 0; font: 800 1.35rem/1.15 var(--display); letter-spacing: -0.02em; }
     .head small { font: 500 0.85rem var(--sans); color: var(--muted); }
-    .card p { margin: 14px 0 0; color: #d2d7d2; }
+    .card p { margin: 14px 0 0; color: var(--body); }
     .card .panel p, .cta p { color: var(--muted); }
 
     .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
     .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 14px;
       border-radius: 13px; background: var(--card-2); border: 1px solid var(--line); font-weight: 600; font-size: 0.93rem;
       text-align: center; cursor: pointer; transition: background .15s, border-color .15s; }
-    .btn:hover { border-color: var(--line-2); background: #232724; }
+    .btn:hover { border-color: var(--line-2); background: var(--hover); }
     .btn--main { grid-column: 1 / -1; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-    .btn--main:hover { background: #d0a2fd; border-color: #d0a2fd; }
+    .btn--main:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     .btn svg { width: 18px; height: 18px; flex: none; }
     .btns > .btn:only-child, .btns > .btn:not(.btn--main):last-child:nth-child(2) { grid-column: 1 / -1; }
     .meta { margin: 10px 0 0 !important; font-size: 0.8rem; color: var(--faint) !important; text-align: center; }
@@ -115,14 +115,14 @@
     .switch button[aria-selected="true"] small { color: var(--accent); }
     .panel { margin-top: 14px; }
     .panel[hidden] { display: none; }
-    .can { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 0.93rem; color: #d2d7d2; }
+    .can { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 0.93rem; color: var(--body); }
     .can li { display: flex; gap: 9px; align-items: flex-start; }
     .can svg { width: 17px; height: 17px; flex: none; margin-top: 3px; color: var(--accent); }
     .can .no { color: var(--faint); }
     .can .no svg { color: var(--faint); }
     .how { margin: 18px 0 0; font: 700 0.74rem var(--sans); color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; }
     .steps { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: s; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-    .steps li { counter-increment: s; display: flex; gap: 12px; padding: 12px 14px; font-size: 0.92rem; color: #d2d7d2; }
+    .steps li { counter-increment: s; display: flex; gap: 12px; padding: 12px 14px; font-size: 0.92rem; color: var(--body); }
     .steps li + li { border-top: 1px solid var(--line); }
     .steps li::before { content: counter(s); flex: none; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center;
       background: var(--accent-soft); color: var(--accent); font: 700 0.78rem var(--sans); margin-top: 1px; }
@@ -135,7 +135,7 @@
     /* Windows */
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid .card { display: flex; flex-direction: column; }
-    .grid .card > p { flex: 1; }
+    .grid .card > p:not(.meta) { flex: 1; }  /* pas .meta : sinon elle grandit aussi et les boutons ne s'alignent plus */
 
     /* Avis */
     .form { display: grid; gap: 14px; }
